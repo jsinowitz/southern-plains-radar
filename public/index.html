@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Southern Plains Radar</title>
+<style>
+:root{--panel:rgba(17,20,24,.96);--line:#343b44;--ink:#eef1f4;--dim:#9aa5b1;--key:#232930;--hot:#ffd166}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#0c0e11;color:var(--ink);font:13px/1.4 system-ui,"Segoe UI",Roboto,sans-serif;font-variant-numeric:tabular-nums}
+canvas.map{position:absolute;inset:0;width:100%;height:100%}
+#base{filter:invert(1) hue-rotate(180deg) brightness(.72) contrast(.85) saturate(.7)}
+#ov{cursor:crosshair;touch-action:none}#ov.drag{cursor:grabbing}
+.panel{position:absolute;background:var(--panel);border:1px solid var(--line);border-radius:6px}
+button,input,select{font:inherit;color:inherit}
+button{background:var(--key);border:1px solid var(--line);border-radius:4px;cursor:pointer}
+button:hover{border-color:#6b7785}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--hot);outline-offset:1px}
+#head{top:12px;left:12px;padding:10px 14px 12px;width:268px}
+#site{font-size:30px;font-weight:700;line-height:1.05}
+#city{color:var(--dim);margin-bottom:8px}
+#prod{font-size:15px;font-weight:600}
+#when{color:var(--dim)}#when b{color:var(--ink);font-weight:600}
+#lock{width:100%;margin-top:10px;padding:7px 10px;text-align:left;display:flex;justify-content:space-between}
+#lock.on{background:var(--hot);border-color:var(--hot);color:#1a1500;font-weight:600}
+#lock span:last-child{opacity:.75;white-space:nowrap}
+#ctl{left:12px;bottom:12px;padding:10px;}
+#pad{display:grid;grid-template-columns:repeat(3,58px);gap:4px}
+#pad button{height:46px;padding:4px 6px;text-align:left;display:flex;flex-direction:column;justify-content:space-between;line-height:1.1}
+#pad button small{color:var(--dim);font-size:10px}
+#pad button b{font-size:13px;font-weight:600}
+#pad button.on{background:var(--ink);color:#111;border-color:var(--ink)}#pad button.on small{color:#555}
+#pad .wide{grid-column:span 2}
+#play{margin-top:7px;padding:0;border:0;background:none;color:var(--dim);font-size:11px}#play:hover{color:var(--ink)}
+#touch{display:none;gap:4px;margin-top:6px}#touch button{flex:1;height:36px;padding:0;font-size:12px}
+@media (pointer:coarse){#touch{display:flex}#play{display:none}}
+#legend{right:12px;bottom:34px;padding:8px 10px 6px}
+#legend canvas{display:block}
+#read{right:12px;bottom:108px;padding:6px 10px;min-width:170px;pointer-events:none}
+#read b{font-size:16px}#read div{color:var(--dim)}
+#opts{top:12px;right:12px;padding:10px 12px;width:216px}
+#opts label{display:flex;gap:8px;align-items:center;padding:3px 0;cursor:pointer}
+#opts label.col{display:block;cursor:default}#opts label.col span{display:block;color:var(--dim)}
+#opts input[type=text],#opts input[type=password],#opts select{width:100%;background:#0f1215;border:1px solid var(--line);border-radius:4px;padding:5px 7px}
+#opts input[type=range]{width:100%}
+#opts summary{cursor:pointer;color:var(--dim);padding-top:6px;margin-top:6px;border-top:1px solid var(--line)}
+#msg{color:var(--hot);margin-top:4px}#msg:empty{display:none}
+#stat{position:absolute;right:12px;bottom:10px;color:#b6c0ca;font-size:11px;background:var(--panel);padding:1px 6px;border-radius:3px}
+#stat a{color:inherit}
+#pop{display:none;max-width:340px;max-height:50vh;overflow:auto;padding:10px 12px;z-index:5}
+#pop h3{margin:0 0 2px;font-size:14px}#pop p{margin:4px 0 10px;white-space:pre-line}#pop .dim{color:var(--dim)}
+#pop button{float:right;padding:0 7px}
+@media (max-width:760px){
+#head{top:8px;left:8px;width:auto;max-width:56vw;padding:7px 10px}#site{font-size:20px}#city{display:none}#prod{font-size:13px}#when{font-size:11px}#lock{margin-top:6px;padding:6px 8px}#lock span:last-child{display:none}
+#opts{top:8px;right:8px;width:auto;max-width:38vw;padding:6px 9px;font-size:12px}
+#ctl{left:0;right:0;bottom:0;border-radius:6px 6px 0 0;border-width:1px 0 0;padding:8px}
+#pad{grid-template-columns:repeat(5,1fr)}#touch{display:flex}#play{display:none}#pad small{display:none}#pad .wide{grid-column:auto}#pad button{height:36px;padding:0;align-items:center;justify-content:center}#pad button b{font-size:11px}
+#legend{right:8px;bottom:142px;transform:scale(.7);transform-origin:100% 100%}#read{right:8px;bottom:190px;min-width:0;font-size:11px}#stat{display:none}#pop{max-width:86vw}}
+</style>
+</head>
+<body>
+<canvas class="map" id="base"></canvas><canvas class="map" id="gl"></canvas><canvas class="map" id="ov"></canvas>
+<div class="panel" id="head">
+  <div id="site">–</div><div id="city"></div><div id="prod"></div><div id="when"></div>
+  <button id="lock"><span></span><span>L or .</span></button>
+</div>
+<div class="panel" id="ctl">
+  <div id="pad"></div>
+  <button id="play">Space starts a loop</button>
+  <div id="touch"><button id="tDown">Tilt −</button><button id="tUp">Tilt +</button><button id="tBack">Back</button><button id="tFwd">Next</button><button id="tPlay">Loop</button></div>
+</div>
+<div class="panel" id="read"></div>
+<div class="panel" id="legend"><canvas width="560" height="76" style="width:280px;height:38px"></canvas></div>
+<div class="panel" id="opts">
+  <label><input type="checkbox" id="oStn" checked> Surface stations (O)</label>
+  <label><input type="checkbox" id="oWarn" checked> Warnings (W)</label>
+  <label><input type="checkbox" id="oWatch"> Watches, advisories (A)</label>
+  <label><input type="checkbox" id="oCnty" checked> County lines (C)</label>
+  <div id="msg"></div>
+  <details id="set"><summary>Settings</summary>
+    <label class="col"><span>Radars to preload</span><select id="oPre"><option value="1">Current only</option><option value="4">Nearest 4</option><option value="6">Nearest 6</option><option value="15">All 15</option></select></label>
+    <label class="col"><span>Memory for decoded scans</span><select id="oMem"><option value="400">400 MB</option><option value="900">900 MB</option><option value="1800">1.8 GB</option></select></label>
+    <label class="col"><span>Radar opacity</span><input type="range" id="oOp" min="20" max="100"></label>
+  </details>
+</div>
+<div class="panel" id="pop"></div>
+<div id="stat"></div>
+<script src="app.js"></script>
+</body>
+</html>
