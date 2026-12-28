@@ -1,0 +1,878 @@
+'use strict';
+/* ===== Configuration ===== */
+/* id;name;lat;lon */
+const SITES = Object.fromEntries('KABR;Aberdeen, SD;45.4558;-98.4131|KABX;Albuquerque, NM;35.1497;-106.8233|KAKQ;Norfolk/Wakefield, VA;36.9839;-77.0075|KAMA;Amarillo, TX;35.2333;-101.7089|KAMX;Miami, FL;25.6106;-80.4131|KAPX;Gaylord, MI;44.9072;-84.7197|KARX;La Crosse, WI;43.8228;-91.1911|KATX;Seattle, WA;48.1947;-122.4944|KBBX;Beale AFB, CA;39.4961;-121.6317|KBGM;Binghamton, NY;42.1997;-75.9850|KBHX;Eureka, CA;40.4983;-124.2919|KBIS;Bismarck, ND;46.7708;-100.7603|KBLX;Billings, MT;45.8539;-108.6061|KBMX;Birmingham, AL;33.1719;-86.7697|KBOX;Boston, MA;41.9558;-71.1375|KBRO;Brownsville, TX;25.9156;-97.4186|KBUF;Buffalo, NY;42.9486;-78.7369|KBYX;Key West, FL;24.5969;-81.7033|KCAE;Columbia, SC;33.9486;-81.1186|KCBW;Caribou, ME;46.0392;-67.8069|KCBX;Boise, ID;43.4908;-116.2344|KCCX;State College, PA;40.9231;-78.0039|KCLE;Cleveland, OH;41.4131;-81.8600|KCLX;Charleston, SC;32.6556;-81.0422|KCRP;Corpus Christi, TX;27.7839;-97.5108|KCXX;Burlington, VT;44.5111;-73.1664|KCYS;Cheyenne, WY;41.1519;-104.8061|KDAX;Sacramento, CA;38.5011;-121.6767|KDDC;Dodge City, KS;37.7608;-99.9683|KDFX;Laughlin AFB, TX;29.2725;-100.2803|KDGX;Jackson, MS;32.2800;-89.9844|KDIX;Philadelphia, PA;39.9469;-74.4111|KDLH;Duluth, MN;46.8369;-92.2097|KDMX;Des Moines, IA;41.7311;-93.7228|KDOX;Dover AFB, DE;38.8256;-75.4400|KDTX;Detroit, MI;42.6997;-83.4717|KDVN;Quad Cities, IA;41.6117;-90.5808|KDYX;Dyess AFB, TX;32.5383;-99.2542|KEAX;Kansas City, MO;38.8103;-94.2642|KEMX;Tucson, AZ;31.8936;-110.6303|KENX;Albany, NY;42.5864;-74.0644|KEOX;Fort Novosel, AL;31.4603;-85.4594|KEPZ;El Paso, TX;31.8731;-106.6975|KESX;Las Vegas, NV;35.7011;-114.8914|KEVX;Eglin AFB, FL;30.5642;-85.9214|KEWX;Austin/San Antonio, TX;29.7036;-98.0281|KEYX;Edwards AFB, CA;35.0978;-117.5600|KFCX;Roanoke, VA;37.0242;-80.2742|KFDR;Frederick, OK;34.3622;-98.9761|KFDX;Cannon AFB, NM;34.6353;-103.6294|KFFC;Atlanta, GA;33.3633;-84.5658|KFSD;Sioux Falls, SD;43.5878;-96.7289|KFSX;Flagstaff, AZ;34.5744;-111.1983|KFTG;Denver, CO;39.7867;-104.5453|KFWS;Dallas/Fort Worth, TX;32.5728;-97.3028|KGGW;Glasgow, MT;48.2064;-106.6242|KGJX;Grand Junction, CO;39.0622;-108.2131|KGLD;Goodland, KS;39.3669;-101.7000|KGRB;Green Bay, WI;44.4983;-88.1111|KGRK;Fort Cavazos, TX;30.7217;-97.3828|KGRR;Grand Rapids, MI;42.8939;-85.5447|KGSP;Greenville/Spartanburg, SC;34.8831;-82.2203|KGWX;Columbus AFB, MS;33.8967;-88.3289|KGYX;Portland, ME;43.8914;-70.2569|KHDC;New Orleans/Hammond, LA;30.5190;-90.4070|KHDX;Holloman AFB, NM;33.0764;-106.1222|KHGX;Houston, TX;29.4719;-95.0789|KHNX;Hanford, CA;36.3142;-119.6311|KHPX;Fort Campbell, KY;36.7367;-87.2850|KHTX;Huntsville, AL;34.9306;-86.0836|KICT;Wichita, KS;37.6544;-97.4425|KICX;Cedar City, UT;37.5908;-112.8622|KILN;Cincinnati, OH;39.4203;-83.8217|KILX;Lincoln, IL;40.1506;-89.3367|KIND;Indianapolis, IN;39.7075;-86.2803|KINX;Tulsa, OK;36.1750;-95.5644|KIWA;Phoenix, AZ;33.2892;-111.6692|KIWX;Fort Wayne, IN;41.4086;-85.7000|KJAX;Jacksonville, FL;30.4844;-81.7019|KJGX;Robins AFB, GA;32.6750;-83.3511|KJKL;Jackson, KY;37.5908;-83.3131|KLBB;Lubbock, TX;33.6542;-101.8136|KLCH;Lake Charles, LA;30.1250;-93.2158|KLGX;Langley Hill, WA;47.1158;-124.1069|KLNX;North Platte, NE;41.9578;-100.5758|KLOT;Chicago, IL;41.6044;-88.0847|KLRX;Elko, NV;40.7397;-116.8028|KLSX;St. Louis, MO;38.6989;-90.6828|KLTX;Wilmington, NC;33.9892;-78.4292|KLVX;Louisville, KY;37.9753;-85.9439|KLWX;Washington/Baltimore, VA;38.9763;-77.4875|KLZK;Little Rock, AR;34.8364;-92.2619|KMAF;Midland/Odessa, TX;31.9433;-102.1889|KMAX;Medford, OR;42.0811;-122.7161|KMBX;Minot AFB, ND;48.3925;-100.8644|KMHX;Morehead City, NC;34.7758;-76.8764|KMKX;Milwaukee, WI;42.9678;-88.5506|KMLB;Melbourne, FL;28.1131;-80.6544|KMOB;Mobile, AL;30.6794;-88.2397|KMPX;Minneapolis, MN;44.8489;-93.5653|KMQT;Marquette, MI;46.5311;-87.5483|KMRX;Knoxville, TN;36.1683;-83.4019|KMSX;Missoula, MT;47.0411;-113.9861|KMTX;Salt Lake City, UT;41.2628;-112.4469|KMUX;San Francisco, CA;37.1553;-121.8975|KMVX;Grand Forks, ND;47.5281;-97.3250|KMXX;Maxwell AFB, AL;32.5367;-85.7897|KNKX;San Diego, CA;32.9189;-117.0419|KNQA;Memphis, TN;35.3447;-89.8733|KOAX;Omaha, NE;41.3203;-96.3664|KOHX;Nashville, TN;36.2472;-86.5625|KOKX;New York City, NY;40.8656;-72.8644|KOTX;Spokane, WA;47.6806;-117.6258|KPAH;Paducah, KY;37.0683;-88.7719|KPBZ;Pittsburgh, PA;40.5317;-80.2183|KPDT;Pendleton, OR;45.6906;-118.8528|KPOE;Fort Johnson, LA;31.1553;-92.9758|KPUX;Pueblo, CO;38.4594;-104.1814|KRAX;Raleigh/Durham, NC;35.6653;-78.4900|KRGX;Reno, NV;39.7542;-119.4611|KRIW;Riverton, WY;43.0661;-108.4767|KRLX;Charleston, WV;38.3119;-81.7239|KRTX;Portland, OR;45.7150;-122.9642|KSFX;Pocatello, ID;43.1058;-112.6853|KSGF;Springfield, MO;37.2353;-93.4003|KSHV;Shreveport, LA;32.4506;-93.8411|KSJT;San Angelo, TX;31.3711;-100.4922|KSOX;Santa Ana Mountains, CA;33.8178;-117.6350|KSRX;Fort Smith, AR;35.2906;-94.3617|KTBW;Tampa Bay, FL;27.7053;-82.4019|KTFX;Great Falls, MT;47.4597;-111.3844|KTLH;Tallahassee, FL;30.3975;-84.3289|KTLX;Oklahoma City, OK;35.3331;-97.2775|KTWX;Topeka, KS;38.9969;-96.2325|KTYX;Montague, NY;43.7558;-75.6800|KUDX;Rapid City, SD;44.1250;-102.8294|KUEX;Hastings, NE;40.3208;-98.4417|KVAX;Moody AFB, GA;30.8900;-83.0019|KVBX;Vandenberg, CA;34.8381;-120.3958|KVNX;Vance AFB, OK;36.7408;-98.1275|KVTX;Los Angeles, CA;34.4117;-119.1786|KVWX;Evansville, IN;38.2600;-87.7247|KYUX;Yuma, AZ;32.4953;-114.6558|PABC;Bethel, AK;60.7928;-161.8742|PACG;Sitka, AK;56.8528;-135.5292|PAEC;Nome, AK;64.5114;-165.2950|PAHG;Kenai, AK;60.7259;-151.3515|PAIH;Middleton Island, AK;59.4619;-146.3011|PAKC;King Salmon, AK;58.6794;-156.6294|PAPD;Fairbanks, AK;65.0356;-147.4992|PHKI;Kauai, HI;21.8942;-159.5522|PHKM;Kohala, HI;20.1256;-155.7778|PHMO;Molokai, HI;21.1328;-157.1800|PHWA;South Shore, HI;19.0950;-155.5689|TJUA;San Juan, PR;18.1175;-66.0786'.split('|').map(q => { const [id, n, a, o] = q.split(';'); return [id, [n, +a, +o]]; }));
+const REGION = { w: -178, e: -62, s: 14, n: 71 };       // pan limits
+const HOME = { lon: -95.25, lat: 35.75, z: 7.2 };        // opens over the NWS Tulsa area
+const FRAMES = 6, TILTS = 4, MIN = 60000, KT = 1.943844;
+const HOSTS = {
+  l2: 'https://unidata-nexrad-level2.s3.amazonaws.com', chunks: 'https://unidata-nexrad-level2-chunks.s3.amazonaws.com',
+  l3: 'https://unidata-nexrad-level3.s3.amazonaws.com', nws: 'https://api.weather.gov' };
+
+/* Color stops: value, r,g,b [, r,g,b at the top of the segment for hard edges] */
+const PRODUCTS = {
+  REF: { key: 1, name: 'Reflectivity', short: 'REF', unit: 'dBZ', ticks: [0, 20, 40, 60], range: [-10, 75], stops: [[-10, 60, 64, 70], [5, 120, 126, 134], [15, 60, 140, 200], [20, 20, 90, 190], [20.01, 20, 210, 70], [35, 0, 110, 25], [35.01, 255, 235, 0], [45, 225, 150, 0], [50, 255, 40, 20], [60, 150, 0, 0], [60.01, 255, 90, 230], [70, 140, 40, 190], [75, 255, 255, 255]] },
+  VEL: { key: 2, name: 'Velocity', short: 'VEL', unit: 'kt', mul: KT, ticks: [-100, -50, 0, 50, 100], range: [-120, 120], stops: [[-120, 255, 130, 240], [-100, 110, 0, 140], [-80, 20, 20, 170], [-64, 60, 220, 240], [-50, 160, 255, 170], [-36, 0, 240, 40], [-10, 0, 100, 10], [-1, 95, 115, 95], [1, 120, 95, 95], [10, 110, 0, 0], [36, 250, 20, 20], [50, 255, 150, 130], [64, 255, 225, 120], [80, 250, 140, 20], [100, 130, 60, 10], [120, 240, 220, 200]] },
+  SW: { key: 3, name: 'Spectrum width', short: 'SW', unit: 'kt', mul: KT, ticks: [0, 10, 20, 30, 40], range: [0, 40], stops: [[0, 8, 8, 8], [2.3, 43, 43, 43], [7.8, 121, 121, 121], [11.8, 243, 141, 11], [13.9, 254, 56, 0], [15.9, 247, 2, 0], [18.6, 215, 0, 1], [21.8, 194, 0, 0], [26, 249, 4, 247], [29.5, 162, 78, 205], [30.1, 160, 93, 203], [32, 238, 226, 238], [34.2, 253, 255, 146], [36, 249, 254, 37], [38.2, 160, 236, 55], [40, 118, 227, 64]] },
+  H20: { key: 4, name: 'Reflectivity above −20 °C', short: '−20°C', unit: 'dBZ', ticks: [0, 20, 40, 60], range: [-10, 75] },
+  DVIL: { key: 5, name: 'Digital VIL', short: 'DVIL', unit: 'kg/m²', l3: ['DVL'], ticks: [0, 20, 40, 60, 80], range: [0, 80], stops: [[0, 50, 55, 62], [1, 90, 100, 112], [5, 40, 110, 190], [15, 40, 190, 120], [25, 240, 230, 60], [40, 240, 130, 20], [55, 220, 30, 30], [70, 230, 80, 220], [80, 255, 255, 255]] },
+  ZDR: { key: 6, name: 'Differential reflectivity', short: 'ZDR', unit: 'dB', ticks: [-2, 0, 2, 4, 6], range: [-3, 7], stops: [[-4, 20, 20, 20], [-1, 95, 95, 100], [0, 190, 190, 195], [0.25, 60, 60, 160], [1, 60, 160, 220], [1.75, 40, 200, 110], [2.5, 240, 240, 80], [3.5, 250, 140, 30], [4.5, 220, 30, 30], [5.5, 240, 110, 200], [7, 255, 255, 255]] },
+  KDP: { key: 7, name: 'Specific differential phase', short: 'KDP', unit: '°/km', l3: ['N0K', 'NAK', 'N1K', 'NBK', 'N2K', 'N3K'], ticks: [-1, 0, 1, 2, 4, 6], range: [-2, 7], stops: [[-2, 60, 50, 60], [-0.5, 120, 105, 115], [0, 150, 150, 155], [0.4, 90, 140, 170], [1, 40, 200, 220], [1.6, 30, 170, 60], [2.4, 240, 240, 60], [3.5, 250, 130, 20], [5, 210, 20, 60], [7, 250, 190, 255]] },
+  DSTA: { key: 8, name: 'Storm total accumulation', short: 'DSTA', unit: 'in', l3: ['DTA'], ticks: [0, 2, 4, 6, 8], range: [0, 8], rain: 1 },
+  DAA: { key: 9, name: 'One-hour accumulation', short: 'DAA', unit: 'in', l3: ['DAA'], ticks: [0, 1, 2, 3, 4], range: [0, 4], rain: .5 },
+  CC: { key: 0, name: 'Correlation coefficient', short: 'CC', unit: '', dec: 2, ticks: [.3, .5, .7, .8, .9, 1], range: [.2, 1.05], stops: [[.2, 20, 20, 60], [.45, 50, 50, 130], [.65, 60, 110, 220], [.75, 60, 200, 200], [.8, 60, 200, 80], [.85, 240, 240, 60], [.92, 250, 150, 30], [.96, 210, 30, 30], [.98, 130, 10, 60], [1, 200, 120, 180], [1.05, 250, 230, 245]] } };
+PRODUCTS.H20.stops = PRODUCTS.REF.stops;
+const RAIN = [[0, 70, 85, 100], [.1, 90, 150, 190], [.5, 40, 100, 200], [1, 40, 180, 80], [2, 240, 230, 60], [3, 245, 140, 20], [4, 220, 30, 30], [6, 220, 70, 200], [8, 255, 255, 255]];
+for (const p of Object.values(PRODUCTS)) if (p.rain) p.stops = RAIN.map(s => [s[0] * p.rain, ...s.slice(1)]);
+const L2P = ['REF', 'VEL', 'SW', 'ZDR', 'CC'];
+const flat = p => p === 'H20' || p === 'DVIL' || p === 'DSTA' || p === 'DAA';
+
+/* ===== State ===== */
+const $ = id => document.getElementById(id);
+const store = { get(k, d) { try { return localStorage.getItem('spr_' + k) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem('spr_' + k, v); } catch { } } };
+const PHONE = matchMedia('(max-width:760px),(pointer:coarse)').matches;
+const S = { site: 'KINX', prod: 'REF', tilt: 0, age: 0, lock: false, playing: false, cur: null, mouse: null,
+  stn: store.get('stn', '1') === '1', warn: store.get('warn', '1') === '1', watch: store.get('watch', '0') === '1', cnty: store.get('cnty', '1') === '1', cwa: store.get('cwa', '1') === '1', mos: store.get('mos', '1') === '1', unfold: store.get('unfold', '1') === '1',
+  pre: Math.min(10, +store.get('pre', PHONE ? 1 : 6)), mem: +store.get('mem', PHONE ? 400 : 900), op: +store.get('op', 85) };
+const errors = {};
+let bytes = 0;
+const setErr = (k, m) => { if (m) errors[k] = m; else delete errors[k]; $('msg').textContent = Object.values(errors)[0] || ''; };
+
+/* ===== Network: radar comes straight from NOAA's public storage; alerts fall back to this site's relay ===== */
+let nwsRelay = false;
+async function get(host, path, signal) {
+  const t = AbortSignal.timeout(45000), opt = { signal: signal ? AbortSignal.any([signal, t]) : t };
+  let r;
+  if (host === 'nws') {
+    if (!nwsRelay) try { r = await fetch(HOSTS.nws + path, opt); } catch { nwsRelay = true; }
+    if (!r?.ok) r = await fetch('api/nws' + path, opt);
+  } else r = await fetch(HOSTS[host] + path, opt);
+  if (!r.ok) throw Object.assign(new Error(host + ' returned ' + r.status), { status: r.status });
+  return r;
+}
+async function list(host, params) {
+  const r = await get(host, '/?list-type=2&' + new URLSearchParams(params)), x = await r.text();
+  return { keys: [...x.matchAll(/<Key>([^<]+)<\/Key>/g)].map(m => m[1]), dirs: [...x.matchAll(/<CommonPrefixes><Prefix>([^<]+)</g)].map(m => m[1]) };
+}
+const pad = (n, w = 2) => String(n).padStart(w, '0');
+const ymd = t => { const d = new Date(t); return [d.getUTCFullYear(), pad(d.getUTCMonth() + 1), pad(d.getUTCDate())]; };
+const hms = t => { const d = new Date(t); return [pad(d.getUTCHours()), pad(d.getUTCMinutes()), pad(d.getUTCSeconds())]; };
+const stamp = s => { const m = s.match(/(\d{4})_?(\d\d)_?(\d\d)[_-](\d\d)_?(\d\d)_?(\d\d)/); return m ? Date.UTC(m[1], m[2] - 1, m[3], m[4], m[5], m[6]) : NaN; };
+
+/* ===== Worker pool (highest priority first) ===== */
+const pool = [], tasks = [], waiting = new Map();
+let taskId = 0;
+for (let i = 0; i < Math.max(2, Math.min(8, (navigator.hardwareConcurrency || 4) - 1)); i++) {
+  const w = new Worker('decode.js'); w.busy = false;
+  w.onmessage = e => { w.busy = false; const t = waiting.get(e.data.id); waiting.delete(e.data.id); e.data.err ? t.no(new Error(e.data.err)) : t.ok(e.data.res); feedPool(); };
+  pool.push(w);
+}
+function feedPool() {
+  for (const w of pool) {
+    if (w.busy || !tasks.length) continue;
+    let b = 0; for (let i = 1; i < tasks.length; i++) if (tasks[i].pri() < tasks[b].pri()) b = i;
+    const t = tasks.splice(b, 1)[0]; w.busy = true; waiting.set(t.id, t);
+    w.postMessage({ id: t.id, kind: t.kind, buf: t.buf, meta: t.meta }, [t.buf]);
+  }
+}
+const decode = (kind, buf, pri, meta) => new Promise((ok, no) => { tasks.push({ id: ++taskId, kind, buf, pri, meta, ok, no }); feedPool(); });
+
+/* ===== Sweep store: memory first, IndexedDB behind it ===== */
+const mem = new Map(); let memBytes = 0, db = null;
+const have = new Set();           // every sweep we can show, in memory or on disk
+const reading = new Set();
+const dbReady = new Promise(res => {
+  try {
+    const q = indexedDB.open('spr-radar-3', 1);
+    q.onupgradeneeded = () => { q.result.createObjectStore('sweeps'); q.result.createObjectStore('vols'); q.result.createObjectStore('zones'); };
+    q.onsuccess = () => { db = q.result; res(); }; q.onerror = () => res();
+  } catch { res(); }
+});
+const tx = (s, mode, f) => new Promise((ok, no) => { if (!db) return no(new Error('no db')); const q = f(db.transaction(s, mode).objectStore(s)); q.onsuccess = () => ok(q.result); q.onerror = () => no(q.error); });
+const pipe = async (u8, S_) => new Uint8Array(await new Response(new Blob([u8]).stream().pipeThrough(S_)).arrayBuffer());
+function putMem(k, s) {
+  const old = mem.get(k); if (old) { memBytes -= old.data.length; mem.delete(k); dropTex(k); }
+  mem.set(k, s); memBytes += s.data.length;
+  for (const [ok, o] of mem) {
+    if (memBytes <= S.mem * 1e6) break;
+    if (o.site === S.site || !o.saved) continue;
+    mem.delete(ok); memBytes -= o.data.length;
+  }
+}
+async function addSweep(k, s) {
+  putMem(k, s); have.add(k); changed();
+  if (!db) return;
+  try {
+    const { data, ...meta } = s, gz = await pipe(data, new CompressionStream('gzip'));
+    await tx('sweeps', 'readwrite', o => o.put({ meta, gz }, k)); s.saved = true;
+  } catch { }
+}
+function getSweep(k) {
+  const s = mem.get(k);
+  if (s) { mem.delete(k); mem.set(k, s); return s; }
+  if (have.has(k) && !reading.has(k)) {
+    reading.add(k);
+    tx('sweeps', 'readonly', o => o.get(k)).then(async r => {
+      if (!r) throw 0;
+      putMem(k, { ...r.meta, data: await pipe(r.gz, new DecompressionStream('gzip')), saved: true }); changed();
+    }).catch(() => { have.delete(k); const [site, t] = k.split('|'); const v = vols[site]?.get(+t); if (v) v.done = false; pump(); })
+      .finally(() => reading.delete(k));
+  }
+  return null;
+}
+async function restore() {
+  await dbReady; if (!db) return;
+  const old = Date.now() - 100 * MIN;
+  try {
+    const ks = await tx('sweeps', 'readonly', o => o.getAllKeys());
+    const t = db.transaction(['sweeps', 'vols'], 'readwrite');
+    for (const k of ks) (+k.split('|')[1] < old || !SITES[k.split('|')[0]]) ? t.objectStore('sweeps').delete(k) : have.add(k);
+    const vk = await tx('vols', 'readonly', o => o.getAllKeys());
+    for (const k of vk) { const [s, tm] = k.split('|'); if (+tm < old) tx('vols', 'readwrite', o => o.delete(k)).catch(() => { }); else if (vols[s]) vols[s].set(+tm, { t: +tm, done: true }); }
+  } catch { }
+}
+
+/* ===== Volumes and Level III listings ===== */
+const vols = {}, l3 = {}, listed = {};
+for (const s in SITES) { vols[s] = new Map(); l3[s] = {}; listed[s] = { l2: 0, l3: 0 }; }
+const frames = site => [...vols[site].values()].filter(v => v.t > Date.now() - 95 * MIN).sort((a, b) => b.t - a.t).slice(0, FRAMES);
+async function listL2(site) {
+  listed[site].l2 = Date.now();
+  const from = Date.now() - 80 * MIN, days = new Set([from, Date.now()].map(t => ymd(t).join('/')));
+  let keys = [];
+  for (const d of days) {
+    const pre = `${d}/${site}/`;
+    keys.push(...(await list('l2', { prefix: pre, 'start-after': `${pre}${site}${ymd(from).join('')}_${hms(from).join('')}` })).keys);
+  }
+  for (const key of keys) {
+    if (!/_V\d\d$/.test(key)) continue;
+    const t = stamp(key.split('/').pop().slice(4)), v = vols[site].get(t) || { t };
+    v.key = key; vols[site].set(t, v);
+  }
+  for (const t of vols[site].keys()) if (t < Date.now() - 100 * MIN) vols[site].delete(t);
+  listed[site].empty = !frames(site).length;
+}
+async function listL3(site) {
+  listed[site].l3 = Date.now();
+  const from = Date.now() - 80 * MIN, id = site.slice(1);
+  await Promise.all(Object.values(PRODUCTS).flatMap(p => p.l3 || []).map(async c => {
+    const pre = `${id}_${c}_`;
+    const { keys } = await list('l3', { prefix: pre, 'start-after': pre + ymd(from).join('_') + '_' + hms(from).join('_') });
+    l3[site][c] = keys.map(key => ({ key, t: stamp(key.slice(pre.length)) }));
+  }));
+}
+/* The Level III file that belongs with a volume time. */
+function l3For(site, prod, tilt, t) {
+  const codes = PRODUCTS[prod].l3.filter(c => l3[site][c]?.length), files = l3[site][codes[flat(prod) ? 0 : tilt]];
+  if (!files || !t) return null;
+  let b = null; for (const f of files) if (!b || Math.abs(f.t - t) < Math.abs(b.t - t)) b = f;
+  return b && Math.abs(b.t - t) < 9 * MIN ? { ...b, k: `${site}|${b.t}|${prod}|${flat(prod) ? 0 : tilt}` } : null;
+}
+function keyFor(site, prod, tilt, t) {
+  if (!PRODUCTS[prod].l3) return `${site}|${t}|${prod}|${tilt}`;
+  return l3For(site, prod, tilt, t)?.k;
+}
+
+/* ===== Height of the -20 C level around a radar (Open-Meteo model analysis, refreshed hourly) ===== */
+const isoMem = new Map(), LEVELS = [925, 850, 700, 650, 600, 550, 500, 450, 400, 350, 300, 250];
+function isoFor(site) {
+  const old = isoMem.get(site); if (old && Date.now() - old.at < 60 * MIN) return old.job;
+  const job = (async () => {
+    const [, la, lo] = SITES[site], D = 150000, a = D / 111195, o = a / Math.cos(la * Math.PI / 180);
+    const q = new URLSearchParams({ latitude: [la, la + a, la - a, la, la].map(v => v.toFixed(3)).join(','), longitude: [lo, lo, lo, lo + o, lo - o].map(v => v.toFixed(3)).join(','), hourly: LEVELS.flatMap(p => [`temperature_${p}hPa`, `geopotential_height_${p}hPa`]).join(','), forecast_hours: '1', timeformat: 'unixtime' });
+    try {
+      const f = await fetch('https://api.open-meteo.com/v1/forecast?' + q, { signal: AbortSignal.timeout(20000) }), j = await f.json(); if (!Array.isArray(j)) throw new Error(j.reason || 'no data');
+      const h = j.map(p => { // highest crossing of -20 C, searching down from the top
+        const v = LEVELS.map(l => [p.hourly[`temperature_${l}hPa`]?.[0], p.hourly[`geopotential_height_${l}hPa`]?.[0]]).filter(x => Number.isFinite(x[0]) && Number.isFinite(x[1]));
+        if (v.length < 6) throw new Error('incomplete profile');
+        for (let i = v.length - 1; i > 0; i--) if (v[i][0] <= -20 && v[i - 1][0] > -20) return v[i - 1][1] + (v[i][1] - v[i - 1][1]) * (v[i - 1][0] + 20) / (v[i - 1][0] - v[i][0]);
+        return v[0][0] <= -20 ? 0 : v[v.length - 1][1];
+      });
+      const iso = { h: h.reduce((x, y) => x + y) / 5, gx: (h[3] - h[4]) / (2 * D), gy: (h[1] - h[2]) / (2 * D), at: Date.now() };
+      store.set('iso_' + site, JSON.stringify(iso)); setErr('iso'); return iso;
+    } catch (e) {
+      const last = JSON.parse(store.get('iso_' + site, 'null')); if (last && Date.now() - last.at < 12 * 60 * MIN) return last;
+      isoMem.delete(site); setErr('iso', 'Cannot get the −20 °C height (' + e.message + ')'); throw e;
+    }
+  })();
+  isoMem.set(site, { at: Date.now(), job }); job.catch(() => { }); return job;
+}
+const timeline = () => frames(S.site);
+
+/* ===== Turning Level II records into sweeps ===== */
+class Volume {
+  constructor(site, t, live) { Object.assign(this, { site, t, live, cur: null, angles: [], got: {}, full: false, jobs: [], refs: new Map(), deep: live || !PHONE || S.prod === 'H20' }); }
+  feed(groups) {
+    for (const g of groups) {
+      if (this.cur && this.cur.el !== g.el) this.close();
+      (this.cur ||= { el: g.el, gs: [] }).gs.push(g);
+      if (g.end) this.close();
+    }
+  }
+  close() {
+    const c = this.cur; this.cur = null; if (!c) return;
+    const n = c.gs.reduce((a, g) => a + g.n, 0); if (n < 300) return;
+    const elev = c.gs.reduce((a, g) => a + g.elev * g.n, 0) / n, g0 = c.gs[0];
+    let tilt = this.angles.findIndex(a => Math.abs(a - elev) < .2);
+    if (tilt < 0) { this.angles.push(elev); tilt = this.angles.length - 1; }
+    if (tilt >= TILTS && !this.deep) { this.full = true; return; }
+    const az = new Float32Array(n); { let i = 0; for (const g of c.gs) { az.set(g.az, i); i += g.n; } }
+    const doppler = c.gs.some(g => g.prods.VEL);
+    for (const p of tilt < TILTS ? L2P : ['REF']) {
+      const m = c.gs.find(g => g.prods[p])?.prods[p]; if (!m) continue;
+      const id = p + tilt, prev = this.got[id];
+      // Split cuts: the surveillance pass has longer-range reflectivity than the Doppler pass.
+      if (prev && (!this.live || (p === 'REF' && doppler && !prev.doppler))) continue;
+      const w = Math.max(...c.gs.map(g => g.prods[p]?.ng || 0));
+      let used = 0;
+      for (const g of c.gs) { const q = g.prods[p]; if (!q) continue; for (let r = 0; r < g.n; r++) { let j = q.ng - 1; const o = r * q.ng; while (j >= used && !q.data[o + j]) j--; if (j >= used) used = j + 1; } }
+      used = Math.max(1, Math.min(w, used));
+      const data = new Uint8Array(n * used); let row = 0;
+      for (const g of c.gs) { const q = g.prods[p]; if (q) for (let r = 0; r < g.n; r++) data.set(q.data.subarray(r * q.ng, r * q.ng + Math.min(used, q.ng)), (row + r) * used); row += g.n; }
+      this.got[id] = { doppler };
+      if (p === 'REF') this.refs.set(tilt, { elev, nr: n, ng: used, first: m.first, gate: m.gate, scale: m.scale, offset: m.offset, az, data, t: g0.t, vcp: g0.vcp, alt: g0.alt, lat: g0.lat, lon: g0.lon });
+      if (tilt >= TILTS) continue;
+      const key = `${this.site}|${this.t}|${p}|${tilt}`, sweep = { site: this.site, prod: p, tilt, elev, t: g0.t, vcp: g0.vcp, nyq: g0.nyq, nr: n, ng: used, first: m.first, gate: m.gate, scale: m.scale, offset: m.offset, az, data, lat: g0.lat || SITES[this.site][1], lon: g0.lon || SITES[this.site][2] };
+      if (p !== 'VEL') { addSweep(key, sweep); continue; }
+      const { data: raw, ...meta } = sweep, keep = raw.slice();
+      this.jobs.push(decode('unfold', raw.buffer, () => -2, meta).catch(e => { console.warn('unfold', e.message); return { ...meta, data: keep }; }).then(v => addSweep(key, v)));
+    }
+  }
+  /* Whole volume in hand: build the layer above -20 C. */
+  async above(pri) {
+    const tilts = [...this.refs.values()], v = vols[this.site].get(this.t); if (!this.deep || tilts.length < 5) return;
+    try {
+      const iso = await isoFor(this.site), b = tilts[0], alt = b.alt ?? 300;
+      const s = await decode('above', new ArrayBuffer(0), pri, { iso, alt, tilts: tilts.map(({ elev, nr, ng, first, gate, scale, offset, az, data }) => ({ elev, nr, ng, first, gate, scale, offset, az, data })) });
+      addSweep(`${this.site}|${this.t}|H20|0`, { ...s, site: this.site, prod: 'H20', tilt: 0, t: b.t, vcp: b.vcp, lat: b.lat || SITES[this.site][1], lon: b.lon || SITES[this.site][2] });
+    } catch (e) { if (v) v.retry = Date.now() + 5 * MIN; console.warn('above -20 C', this.site, e.message); }
+  }
+}
+/* Feeds bytes in; hands complete compressed records out to the workers and results back in order. */
+class RecordStream {
+  constructor(vol, pri) { Object.assign(this, { vol, pri, buf: new Uint8Array(0), skip: 24, out: Promise.resolve() }); }
+  push(u8) {
+    let b = this.buf.length ? new Uint8Array(this.buf.length + u8.length) : u8;
+    if (this.buf.length) { b.set(this.buf); b.set(u8, this.buf.length); }
+    let p = 0;
+    if (this.skip) { if (b.length < 24) { this.buf = b; return; } p = this.skip; this.skip = 0; }
+    while (p + 4 <= b.length) {
+      const n = Math.abs(new DataView(b.buffer, b.byteOffset + p).getInt32(0)); if (!n || p + 4 + n > b.length) break;
+      const job = decode('l2', b.slice(p + 4, p + 4 + n).buffer, this.pri); job.catch(() => { });
+      this.out = this.out.then(() => job).then(r => { if (!this.dead) this.vol.feed(r); }, e => console.warn(this.vol.site, e.message));
+      p += 4 + n;
+    }
+    this.buf = b.slice(p);
+  }
+}
+
+/* ===== Download scheduler: lowest score first ===== */
+const running = new Map(), failed = new Map();
+let rank = Object.keys(SITES);
+const score = (site, age, isL3) => { const r = rank.indexOf(site); return r < 0 ? 99 : r === 0 ? (isL3 ? age * .5 + (PRODUCTS[S.prod].l3 ? -1 : .2) : age) : 6 + r * 1.5 + age * 2 + (isL3 ? 1.5 : 0); };
+function wanted() {
+  const out = [];
+  rank.slice(0, S.pre).forEach(site => frames(site).forEach((v, age) => {
+    if (v.key && (!v.done || (S.prod === 'H20' && !have.has(`${site}|${v.t}|H20|0`) && (v.retry || 0) < Date.now()))) out.push({ id: v.key, l2: true, site, v, s: () => score(site, age, false) });
+    for (const p in PRODUCTS) if (PRODUCTS[p].l3) for (let t = 0; t < (flat(p) ? 1 : TILTS); t++) {
+      const f = l3For(site, p, t, v.t);
+      if (f && !have.has(f.k)) out.push({ id: f.key, site, f, p, t, s: () => score(site, age, true) });
+    }
+  }));
+  return out.filter(j => !running.has(j.id) && (failed.get(j.id) || 0) < Date.now()).sort((a, b) => a.s() - b.s());
+}
+function pump() {
+  const q = wanted(), seen = new Set();
+  for (const [isL2, max] of [[true, 3], [false, 5]]) {
+    const act = [...running.values()].filter(j => !!j.l2 === isL2);
+    for (const j of q) {
+      if (!!j.l2 !== isL2 || seen.has(j.id)) continue;
+      if (act.length >= max) {
+        const worst = act.reduce((a, b) => a.s() > b.s() ? a : b);
+        if (!isL2 || worst.s() < j.s() + 4) break;
+        worst.ac.abort(); act.splice(act.indexOf(worst), 1); running.delete(worst.id);
+      }
+      seen.add(j.id); act.push(j); start(j);
+    }
+  }
+  status();
+}
+async function start(j) {
+  j.ac = new AbortController(); running.set(j.id, j);
+  try { await (j.l2 ? loadL2(j) : loadL3(j)); failed.delete(j.id); setErr('dl'); }
+  catch (e) { if (!j.ac.signal.aborted) { failed.set(j.id, Date.now() + 20000); if (e.status || e.name === 'TypeError' || e.name === 'TimeoutError') setErr('dl', 'Radar download failed: ' + e.message); else { failed.set(j.id, Date.now() + 15 * MIN); console.warn('unreadable file', j.id, e.message); } } }
+  if (running.get(j.id) === j) running.delete(j.id);
+  changed(); schedulePump();
+}
+/* Moving to another part of the country: stop those downloads and free that memory (the disk copy stays for a while). */
+let keepSet = '';
+function unload() {
+  const keep = rank.slice(0, S.pre), id = keep.slice().sort().join(); if (id === keepSet) return; keepSet = id;
+  for (const j of [...running.values()]) if (!keep.includes(j.site)) { j.ac.abort(); running.delete(j.id); }
+  for (const [k, o] of mem) if (!keep.includes(o.site) && o.saved && k !== S.cur?.k) { mem.delete(k); memBytes -= o.data.length; dropTex(k); }
+  refreshLists();
+}
+function prune() {
+  const old = Date.now() - 100 * MIN;
+  for (const k of have) if (+k.split('|')[1] < old) { have.delete(k); const o = mem.get(k); if (o) { mem.delete(k); memBytes -= o.data.length; dropTex(k); } if (db) tx('sweeps', 'readwrite', q => q.delete(k)).catch(() => { }); }
+}
+let pumpT = 0; const schedulePump = () => { if (!pumpT) pumpT = setTimeout(() => { pumpT = 0; pump(); }, 30); };
+async function loadL2(j) {
+  const vol = new Volume(j.site, j.v.t, false), rs = new RecordStream(vol, () => j.s());
+  const r = await get('l2', '/' + j.v.key, j.ac.signal), rd = r.body.getReader();
+  try {
+    while (!vol.full) { const { done, value } = await rd.read(); if (done) break; bytes += value.length; rs.push(value); }
+  } catch (e) { rs.dead = true; throw e; }
+  if (vol.full) rd.cancel().catch(() => { });   // upper tilts are not used, so stop paying for them
+  await rs.out; vol.close(); await Promise.all(vol.jobs); await vol.above(() => j.s());
+  if (!Object.keys(vol.got).length) throw new Error('no usable data in ' + j.v.key);
+  j.v.done = true; if (db) tx('vols', 'readwrite', o => o.put(1, `${j.site}|${j.v.t}`)).catch(() => { });
+}
+async function loadL3(j) {
+  const b = await (await get('l3', '/' + j.f.key, j.ac.signal)).arrayBuffer(); bytes += b.byteLength;
+  const r = await decode('l3', b, () => j.s());
+  addSweep(j.f.k, { ...r, site: j.site, prod: j.p, tilt: j.t });
+}
+
+/* ===== Live scan of the current radar, piece by piece ===== */
+const live = { site: null };
+const chunkInfo = k => { const m = k.match(/\/(\d+)\/(\d{8}-\d{6})-(\d+)-(\w)$/); return m && { key: k, vol: +m[1], t: stamp(m[2]), n: +m[3], type: m[4] }; };
+const chunkList = async (site, n) => (await list('chunks', { prefix: `${site}/${n}/` })).keys.map(chunkInfo).filter(Boolean).sort((a, b) => a.t - b.t || a.n - b.n);
+async function newestVolume(site) {
+  // Volume folders 1-999 are reused in a ring, so search for the point where time jumps back.
+  const nums = (await list('chunks', { prefix: site + '/', delimiter: '/' })).dirs.map(d => +d.split('/')[1]).sort((a, b) => a - b);
+  if (!nums.length) return null;
+  const time = async i => (await list('chunks', { prefix: `${site}/${nums[i]}/`, 'max-keys': 1 })).keys.map(chunkInfo)[0]?.t || 0;
+  const t0 = await time(0); let lo = 0, hi = nums.length - 1;
+  while (lo < hi) { const mid = (lo + hi + 1) >> 1; (await time(mid)) >= t0 ? lo = mid : hi = mid - 1; }
+  return nums[lo];
+}
+async function livePoll() {
+  const site = S.site;
+  if (document.hidden) return;
+  if (live.site !== site) {
+    Object.assign(live, { site, num: null, vol: null, seen: null });
+    const n = await newestVolume(site); if (S.site !== site || live.site !== site) return;
+    live.num = n;
+  }
+  if (!live.num) { live.site = null; return; }
+  let cs = await chunkList(site, live.num); if (S.site !== site || !cs.length) return;
+  const tm = cs[cs.length - 1].t; cs = cs.filter(c => c.t === tm);
+  if (tm < Date.now() - 30 * MIN) { live.site = null; return; }
+  const v = vols[site].get(tm) || { t: tm };
+  if (!v.done) {
+    if (live.vol?.t !== tm) { live.vol = new Volume(site, tm, true); live.rs = new RecordStream(live.vol, () => -1); live.next = 1; }
+    vols[site].set(tm, v);
+    for (const c of cs) {
+      if (c.n !== live.next) continue;
+      const b = new Uint8Array(await (await get('chunks', '/' + c.key)).arrayBuffer()); if (S.site !== site) return;
+      bytes += b.length; live.rs.push(b); live.next++;
+    }
+    await live.rs.out; await Promise.all(live.vol.jobs);
+  }
+  if (v.done || cs[cs.length - 1].type === 'E') {
+    if (!v.done && live.next > cs.length) { live.vol.close(); await live.vol.above(() => -1); v.done = true; if (db) tx('vols', 'readwrite', o => o.put(1, `${site}|${tm}`)).catch(() => { }); }
+    const nx = live.num % 999 + 1, nc = await chunkList(site, nx);
+    if (nc.length && nc[nc.length - 1].t > tm && S.site === site) { live.num = nx; live.soon = true; }
+  }
+}
+(async function liveLoop() {
+  for (;;) {
+    live.soon = false; const before = S.site;
+    try { await livePoll(); setErr('live'); } catch (e) { console.warn('live', e.message); live.site = null; }
+    changed();
+    for (let i = 0; i < (live.soon ? 1 : 16) && S.site === before; i++) await new Promise(r => setTimeout(r, 500));
+    if (S.site !== before) await new Promise(r => setTimeout(r, 1200)); // settle while panning
+  }
+})();
+
+/* ===== Periodic listing ===== */
+const listing = new Set();
+let ready = false;
+function refreshLists() {
+  if (!ready || document.hidden) return;
+  rank.slice(0, S.pre).forEach((site, r) => {
+    for (const [kind, fn, every] of [['l2', listL2, r ? 90 : 40], ['l3', listL3, r ? 150 : 60]]) {
+      const id = site + kind;
+      if (listing.has(id) || Date.now() - listed[site][kind] < every * 1000) continue;
+      listing.add(id);
+      fn(site).then(() => setErr('list'), e => { listed[site][kind] = Date.now() - (every - 15) * 1000; setErr('list', 'Cannot reach the radar feed (' + e.message + ')'); })
+        .finally(() => { listing.delete(id); changed(); schedulePump(); });
+    }
+  });
+  schedulePump();
+}
+
+/* ===== What to show ===== */
+function resolve() {
+  const fs = timeline();
+  for (let a = S.age; a < fs.length; a++) {
+    const k = keyFor(S.site, S.prod, flat(S.prod) ? 0 : S.tilt, fs[a].t), s = k && getSweep(k);
+    if (s) return { k, s, a };
+    if (S.age > 0 || (k && reading.has(k))) break;       // only the newest frame falls back to the one before it
+  }
+  return null;
+}
+let dirty = false; function changed() { if (!dirty) { dirty = true; requestAnimationFrame(() => { dirty = false; draw(); panels(); }); } }
+
+/* ===== Map geometry (Web Mercator, world = 0..1) ===== */
+const mx = lon => (lon + 180) / 360, my = lat => .5 - Math.log(Math.tan(Math.PI / 4 + lat * Math.PI / 360)) / (2 * Math.PI);
+const lonOf = x => x * 360 - 180, latOf = y => Math.atan(Math.sinh(Math.PI * (1 - 2 * y))) * 180 / Math.PI;
+const V = { x: mx(HOME.lon), y: my(HOME.lat), z: PHONE ? 6.4 : HOME.z, w: 0, h: 0, d: 1 };
+const scale = () => 256 * 2 ** V.z, px = (x, y) => [(x - V.x) * scale() + V.w / 2, (y - V.y) * scale() + V.h / 2], unpx = (a, b) => [(a - V.w / 2) / scale() + V.x, (b - V.h / 2) / scale() + V.y];
+const R = Math.PI / 180, MINZ = 3.8;
+const viewBox = (pad = 0) => { const [a, b] = unpx(0, 0), [c, d] = unpx(V.w, V.h); return { w: Math.max(-180, lonOf(a) - pad), e: Math.min(-50, lonOf(c) + pad), n: latOf(b) + pad, s: latOf(d) - pad }; };
+const far = () => S.mos && V.z < 6;                    // zoomed out: national map, radar following paused
+let settleT = 0; const settle = () => { clearTimeout(settleT); settleT = setTimeout(() => { alertsMoved(); loadStations(); loadCwa(); }, 450); };
+function polar(site, lat, lon) { // ground distance (m) and azimuth from a radar
+  const [la0, lo0] = Array.isArray(site) ? site : SITES[site].slice(1), a = la0 * R, b = lat * R, dl = (lon - lo0) * R;
+  const h = Math.sin((b - a) / 2) ** 2 + Math.cos(a) * Math.cos(b) * Math.sin(dl / 2) ** 2;
+  return { d: 2 * 6371000 * Math.asin(Math.sqrt(h)), az: (Math.atan2(Math.sin(dl) * Math.cos(b), Math.cos(a) * Math.sin(b) - Math.sin(a) * Math.cos(b) * Math.cos(dl)) / R + 360) % 360 };
+}
+function moved() {
+  V.z = Math.max(MINZ, Math.min(14, V.z));
+  V.x = Math.max(mx(REGION.w), Math.min(mx(REGION.e), V.x)); V.y = Math.max(my(REGION.n), Math.min(my(REGION.s), V.y));
+  const la = latOf(V.y), lo = lonOf(V.x), d = Object.fromEntries(Object.keys(SITES).map(s => [s, polar(s, la, lo).d]));
+  const near = Object.keys(SITES).sort((a, b) => d[a] - d[b]);
+  if (far()) { settle(); changed(); return; }
+  if (!S.lock && near[0] !== S.site && d[near[0]] < d[S.site] * .92) setSite(near[0]);
+  rank = [S.site, ...near.filter(s => s !== S.site)];
+  unload(); settle(); changed(); schedulePump();
+}
+function setSite(s) { if (s === S.site) return; S.site = s; rank = [s, ...rank.filter(x => x !== s)]; refreshLists(); feedPool(); changed(); }
+
+/* ===== WebGL radar layer ===== */
+const gl = $('gl').getContext('webgl2', { premultipliedAlpha: true, antialias: false });
+const tex = new Map(); let prog, U;
+if (!gl) setErr('gl', 'This browser has WebGL2 turned off, so radar cannot be drawn.');
+else {
+  const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o)); return o; };
+  prog = gl.createProgram();
+  gl.attachShader(prog, sh(gl.VERTEX_SHADER, `#version 300 es
+  uniform vec4 view; uniform float ext; out vec2 m;           // view: site offset and scale in clip units
+  void main(){ vec2 q=vec2(gl_VertexID&1,gl_VertexID>>1)*2.-1.; m=q*ext; gl_Position=vec4(view.xy+m*view.zw,0,1);} `));
+  gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, `#version 300 es
+  precision highp float; precision highp usampler2D;
+  in vec2 m; out vec4 o; uniform usampler2D data, azs; uniform sampler2D lut;
+  uniform float lat0, y0, first, gate, elev, alpha; uniform ivec2 dim;
+  const float PI=3.14159265;
+  void main(){
+    float lat=2.*atan(exp(y0+m.y))-PI/2., c0=cos(lat0), c1=cos(lat);
+    float a=sin((lat-lat0)/2.), b=sin(m.x/2.), s=2.*asin(sqrt(a*a+c0*c1*b*b))*6371000./8494667.;
+    float r=8494667.*sin(s)/cos(s+elev);
+    int g=int(floor((r-first)/gate+.5)); if(g<0||g>=dim.x) discard;
+    float az=atan(sin(m.x)*c1, c0*sin(lat)-sin(lat0)*c1*cos(m.x)); if(az<0.) az+=2.*PI;
+    uint row=texelFetch(azs,ivec2(min(3599,int(az/(2.*PI)*3600.)),0),0).r; if(row==65535u) discard;
+    vec4 c=texelFetch(lut,ivec2(int(texelFetch(data,ivec2(g,int(row)),0).r),0),0);
+    o=vec4(c.rgb*c.a*alpha,c.a*alpha);
+  }`));
+  gl.linkProgram(prog); if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog));
+  U = n => gl.getUniformLocation(prog, n); const loc = {}; for (const n of ['view', 'ext', 'data', 'azs', 'lut', 'lat0', 'y0', 'first', 'gate', 'elev', 'alpha', 'dim']) loc[n] = U(n); U = loc;
+  gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
+}
+function colorAt(p, v) {
+  const s = p.stops; if (v <= s[0][0]) return s[0].slice(1, 4);
+  for (let i = 1; i < s.length; i++) if (v <= s[i][0]) { const f = (v - s[i - 1][0]) / (s[i][0] - s[i - 1][0]); return [1, 2, 3].map(j => s[i - 1][j] + (s[i][j] - s[i - 1][j]) * f); }
+  return s[s.length - 1].slice(1, 4);
+}
+const valueOf = (s, raw) => { if (s.values) return s.values[raw]; if (raw < 2) return NaN; let v = (raw - s.offset) / s.scale; if (s.unfolded && !S.unfold) v -= 2 * s.nyq * Math.floor((v + s.nyq) / (2 * s.nyq)); return v * (PRODUCTS[s.prod].mul || 1); };
+function azLut(s) { // nearest radial for each tenth of a degree
+  const a = new Uint16Array(3600).fill(65535), best = new Float32Array(3600).fill(9), half = s.nr > 500 ? .5 : 1;
+  for (let i = 0; i < s.nr; i++) for (let k = Math.floor((s.az[i] - half) * 10); k <= (s.az[i] + half) * 10; k++) {
+    const d = Math.abs(k / 10 + .05 - s.az[i]), j = (k + 3600) % 3600; if (d < best[j] && d <= half) { best[j] = d; a[j] = i; }
+  }
+  return a;
+}
+function mkTex(unit, w, h, ifmt, fmt, d) {
+  const t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, t);
+  gl.texImage2D(gl.TEXTURE_2D, 0, ifmt, w, h, 0, fmt, d instanceof Uint16Array ? gl.UNSIGNED_SHORT : gl.UNSIGNED_BYTE, d);
+  for (const p of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER]) gl.texParameteri(gl.TEXTURE_2D, p, gl.NEAREST);
+  for (const p of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, p, gl.CLAMP_TO_EDGE);
+  return t;
+}
+function dropTex(k) { const t = tex.get(k); if (t) { t.t.forEach(x => gl.deleteTexture(x)); tex.delete(k); } }
+function texFor(k, s) {
+  let t = tex.get(k); if (t) { tex.delete(k); tex.set(k, t); return t; }
+  const c = new Uint8Array(1024), p = PRODUCTS[s.prod];
+  for (let i = 0; i < 256; i++) {
+    const v = valueOf(s, i);
+    if (Number.isFinite(v)) { if ((p.rain || s.prod === 'DVIL') && v <= 0) continue; if (s.prod === 'H20' && v < 5) continue; c.set([...colorAt(p, v).map(Math.round), 255], i * 4); }
+    else if (i === 1 && (s.prod === 'VEL' || s.prod === 'SW')) c.set([105, 0, 140, 255], 4);
+    else if (i === 1 && s.prod === 'H20') c.set([120, 126, 134, 60], 4);          // too close: no beam gets that high
+  }
+  t = { az: azLut(s) };
+  t.t = [mkTex(0, s.ng, s.nr, gl.R8UI, gl.RED_INTEGER, s.data), mkTex(1, 3600, 1, gl.R16UI, gl.RED_INTEGER, t.az), mkTex(2, 256, 1, gl.RGBA8, gl.RGBA, c)];
+  tex.set(k, t); if (tex.size > 90) dropTex(tex.keys().next().value);
+  return t;
+}
+function drawRadar() {
+  if (!gl) return;
+  gl.viewport(0, 0, gl.canvas.width, gl.canvas.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+  if (far()) return;
+  const r = resolve();
+  if (r) S.cur = { ...r, prod: S.prod };
+  else if (S.cur && (S.cur.prod !== S.prod || (S.cur.s.site === S.site && !have.has(S.cur.k)))) S.cur = null;
+  S.stale = !r; if (!S.cur) return;
+  const { k, s } = S.cur, t = texFor(k, s), sc = scale(), tau = 2 * Math.PI, [cx, cy] = px(mx(s.lon), my(s.lat));
+  gl.useProgram(prog); t.t.forEach((x, i) => { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, x); });
+  gl.uniform1i(U.data, 0); gl.uniform1i(U.azs, 1); gl.uniform1i(U.lut, 2); gl.uniform2i(U.dim, s.ng, s.nr);
+  gl.uniform4f(U.view, cx / V.w * 2 - 1, 1 - cy / V.h * 2, sc / tau / V.w * 2, sc / tau / V.h * 2);
+  gl.uniform1f(U.ext, (s.first + s.gate * s.ng) / 6371000 / Math.cos(s.lat * R) * 1.09);
+  gl.uniform1f(U.lat0, s.lat * R); gl.uniform1f(U.y0, Math.log(Math.tan(Math.PI / 4 + s.lat * R / 2)));
+  gl.uniform1f(U.first, s.first); gl.uniform1f(U.gate, s.gate); gl.uniform1f(U.elev, s.elev * R); gl.uniform1f(U.alpha, S.op / 100);
+  gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+}
+/* Same geometry as the shader, for the cursor readout. */
+function sample(lat, lon) {
+  const c = S.cur; if (!c) return null;
+  const s = c.s, { d, az } = polar([s.lat, s.lon], lat, lon), th = d / 8494667, r = 8494667 * Math.sin(th) / Math.cos(th + s.elev * R);
+  const g = Math.floor((r - s.first) / s.gate + .5), row = texFor(c.k, s).az[Math.min(3599, Math.floor(az * 10))];
+  const hgt = Math.sqrt(r * r + 8494667 ** 2 + 2 * r * 8494667 * Math.sin(s.elev * R)) - 8494667;
+  const raw = g >= 0 && g < s.ng && row !== 65535 ? s.data[row * s.ng + g] : 0;
+  return { raw, v: valueOf(s, raw), d, az, hgt };
+}
+
+/* ===== Base map and overlay ===== */
+const base = $('base').getContext('2d'), ov = $('ov').getContext('2d'), tiles = new Map();
+function tile(style, z, x, y) {
+  const k = `${style}/${z}/${x}/${y}`; let t = tiles.get(k);
+  if (!t) { t = new Image(); t.crossOrigin = 'anonymous'; t.onload = () => { t.ok = true; changed(); }; t.src = `https://basemap.nationalmap.gov/arcgis/rest/services/${style}/MapServer/tile/${z}/${y}/${x}`; tiles.set(k, t); if (tiles.size > 700) tiles.delete(tiles.keys().next().value); }
+  return t.ok ? t : null;
+}
+function drawTiles(c, style) {
+  const z = Math.max(3, Math.min(16, Math.round(V.z))), n = 2 ** z, s = scale() / n, [x0, y0] = unpx(0, 0), [x1, y1] = unpx(V.w, V.h);
+  for (let x = Math.floor(x0 * n); x <= x1 * n; x++) for (let y = Math.floor(y0 * n); y <= y1 * n; y++) {
+    const [a, b] = px(x / n, y / n), t = tile(style, z, x, y);
+    if (t) { c.drawImage(t, a, b, s + .5, s + .5); continue; }
+    for (let u = 1; u < 4; u++) { const p = tiles.get(`${style}/${z - u}/${x >> u}/${y >> u}`); if (p?.ok) { const f = p.width >> u, m = (1 << u) - 1; c.drawImage(p, (x & m) * f, (y & m) * f, f, f, a, b, s + .5, s + .5); break; } }
+  }
+}
+const OX = mx(-97), OY = my(35), PK = 1e6;            // path units, kept near zero for precision
+const pathView = c => { const k = scale() / PK * V.d, [a, b] = px(OX, OY); c.setTransform(k, 0, 0, k, a * V.d, b * V.d); return k / V.d; };
+const lines = {}, grow = (b, x, y) => { if (x < b[0]) b[0] = x; if (y < b[1]) b[1] = y; if (x > b[2]) b[2] = x; if (y > b[3]) b[3] = y; };
+const inView = p => { const [a, b] = unpx(0, 0), [c, d] = unpx(V.w, V.h); return p.box[2] >= a && p.box[0] <= c && p.box[3] >= b && p.box[1] <= d; };
+fetch('https://cdn.jsdelivr.net/npm/us-atlas@3/counties-10m.json').then(r => r.json()).then(t => {
+  const { scale: k, translate: o } = t.transform, st = new Set(), walk = a => a.forEach(v => Array.isArray(v) ? walk(v) : st.add(v < 0 ? ~v : v));
+  t.objects.states.geometries.forEach(g => g.arcs && walk(g.arcs)); lines.county = new Map(); lines.state = new Map();
+  t.arcs.forEach((arc, i) => {
+    let x = 0, y = 0; const pts = arc.map(([dx, dy]) => { x += dx; y += dy; return [mx(x * k[0] + o[0]), my(y * k[1] + o[1])]; }), m = lines[st.has(i) ? 'state' : 'county'], id = Math.floor(pts[0][0] * 90) + ',' + Math.floor(pts[0][1] * 90);
+    let p = m.get(id); if (!p) { m.set(id, p = new Path2D()); p.box = [9, 9, -9, -9]; }
+    pts.forEach(([X, Y], j) => { grow(p.box, X, Y); p[j ? 'lineTo' : 'moveTo']((X - OX) * PK, (Y - OY) * PK); });
+  }); changed();
+}).catch(() => { });
+
+/* NWS county warning areas */
+const offices = [], cwa = { features: [], boxes: [], busy: false, ready: false };
+const addOffice = f => { if (!f.geometry || offices.some(o => o.id === f.properties.cwa)) return; const path = geoPath(f.geometry); if (path) offices.push({ id: f.properties.cwa, path, x: mx(f.properties.lon), y: my(f.properties.lat) }); };
+async function loadCwa() { // borders arrive for the part of the country in view, then stay
+  if (!S.cwa || cwa.busy) return; cwa.busy = true;
+  try {
+    await dbReady;
+    if (!cwa.ready) { cwa.ready = true; const j = await tx('zones', 'readonly', o => o.get('cwa-2')).catch(() => null); if (j) { cwa.features = j.features; cwa.boxes = j.boxes; j.features.forEach(addOffice); changed(); } }
+    const v = viewBox(); if (cwa.boxes.some(b => b.w <= v.w && b.e >= v.e && b.s <= v.s && b.n >= v.n)) return;
+    const b = viewBox(3), q = new URLSearchParams({ where: offices.length ? `cwa NOT IN ('${offices.map(o => o.id).join("','")}')` : '1=1', geometry: [b.w, b.s, b.e, b.n].map(x => x.toFixed(2)).join(','), geometryType: 'esriGeometryEnvelope', inSR: '4326', spatialRel: 'esriSpatialRelIntersects', outFields: 'cwa,lon,lat', returnGeometry: 'true', outSR: '4326', maxAllowableOffset: '0.004', geometryPrecision: '4', f: 'geojson' });
+    const j = await (await fetch('https://mapservices.weather.noaa.gov/static/rest/services/nws_reference_maps/nws_reference_map/MapServer/1/query', { method: 'POST', body: q })).json(); if (!j.features) throw new Error('no areas returned');
+    j.features.forEach(addOffice); cwa.features.push(...j.features); cwa.boxes.push(b);
+    tx('zones', 'readwrite', o => o.put({ features: cwa.features, boxes: cwa.boxes }, 'cwa-2')).catch(() => { }); changed();
+  } catch (e) { console.warn('CWA borders', e.message); } finally { cwa.busy = false; }
+}
+/* National precipitation type (NOAA MRMS), drawn by NOAA's map server and only fetched while zoomed out */
+const PTYPE = [['Rain', [0, 80, 168]], ['Cool rain', [112, 255, 255]], ['Convective', [255, 48, 48]], ['Hail', [144, 0, 144]], ['Tropical', [0, 200, 0]], ['Snow', [200, 200, 200]]];
+const ptTiles = new Map(), LIFT = 'brightness(1.6)', LIFTS = 'filter' in CanvasRenderingContext2D.prototype;
+function drawPrecip(c) {
+  const z = Math.max(2, Math.round(V.z) - 1), n = 2 ** z, s = scale() / n, slot = Math.floor(Date.now() / 120000), M = 20037508.342789, [x0, y0] = unpx(0, 0), [x1, y1] = unpx(V.w, V.h);
+  c.globalAlpha = S.op / 100; c.imageSmoothingEnabled = false;
+  for (let x = Math.floor(x0 * n); x <= x1 * n; x++) for (let y = Math.floor(y0 * n); y <= y1 * n; y++) {
+    if ((x + 1) / n < mx(-131) || x / n > mx(-59) || (y + 1) / n < my(56) || y / n > my(19)) continue;     // the lower 48 only
+    const k = `${z}/${x}/${y}`; let t = ptTiles.get(k); if (!t) { ptTiles.set(k, t = { slot: 0 }); if (ptTiles.size > 120) ptTiles.delete(ptTiles.keys().next().value); }
+    if (t.slot !== slot) {
+      t.slot = slot; const im = new Image(), w = 2 * M / n; im.fetchPriority = 'low';
+      im.onload = () => { const q = document.createElement('canvas'); q.width = q.height = 512; const g = q.getContext('2d'); if (LIFTS) g.filter = LIFT; g.drawImage(im, 0, 0, 512, 512); t.img = q; setErr('pt'); changed(); };
+      im.onerror = () => { if (!t.img) setErr('pt', 'NOAA precipitation type map is not answering.'); setTimeout(() => { t.slot = 0; }, 30000); };
+      im.src = 'https://opengeo.ncep.noaa.gov/geoserver/conus/conus_pcpn_typ/ows?service=WMS&version=1.1.1&request=GetMap&layers=conus_pcpn_typ&styles=&format=image/png&transparent=true&srs=EPSG:3857&width=512&height=512&bbox=' + [-M + x * w, M - (y + 1) * w, -M + (x + 1) * w, M - y * w].map(v => v.toFixed(1)).join(',') + '&_=' + slot;
+    }
+    if (t.img) { const [a, b] = px(x / n, y / n); c.drawImage(t.img, a, b, s + .5, s + .5); }
+  }
+  c.globalAlpha = 1; c.imageSmoothingEnabled = true;
+}
+function drawCwa(c) {
+  const k = pathView(c); c.strokeStyle = 'rgba(0,0,0,.55)'; c.lineWidth = 4 / k; for (const o of offices) if (inView(o.path)) c.stroke(o.path);
+  c.strokeStyle = '#b9a2ff'; c.lineWidth = 1.8 / k; for (const o of offices) if (inView(o.path)) c.stroke(o.path);
+  c.setTransform(V.d, 0, 0, V.d, 0, 0); c.font = '700 13px system-ui'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineJoin = 'round'; c.lineWidth = 3; c.strokeStyle = 'rgba(0,0,0,.8)'; c.fillStyle = '#c9b8ff';
+  if (V.z >= 5) for (const o of offices) { const [x, y] = px(o.x, o.y); c.strokeText(o.id, x, y); c.fillText(o.id, x, y); }
+}
+
+function draw() {
+  drawRadarBase(); drawRadar();
+  const c = ov; c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, c.canvas.width, c.canvas.height);
+  if (far()) { c.setTransform(V.d, 0, 0, V.d, 0, 0); drawPrecip(c); }
+  if (lines.state) { const k = pathView(c); if (S.cnty && V.z >= 6) { c.strokeStyle = 'rgba(190,200,212,.32)'; c.lineWidth = .8 / k; for (const p of lines.county.values()) if (inView(p)) c.stroke(p); } c.strokeStyle = 'rgba(235,240,245,.75)'; c.lineWidth = 1.4 / k; for (const p of lines.state.values()) if (inView(p)) c.stroke(p); }
+  if (S.cwa) drawCwa(c);
+  c.setTransform(V.d, 0, 0, V.d, 0, 0); drawCities(c);
+  drawAlerts(c); c.setTransform(V.d, 0, 0, V.d, 0, 0);
+  if (S.stn) drawStations(c);
+  drawSites(c); readout();
+}
+function drawRadarBase() { base.setTransform(V.d, 0, 0, V.d, 0, 0); base.fillStyle = '#fbfbfb'; base.fillRect(0, 0, V.w, V.h); drawTiles(base, 'USGSTopo'); } // tinted dark in CSS
+/* name, lat, lon, zoom at which it appears */
+const CITIES = 'Oklahoma City,35.47,-97.52,5|Tulsa,36.15,-95.99,5|Wichita,37.69,-97.34,5|Dallas,32.78,-96.80,5|Fort Worth,32.76,-97.33,7.5|Amarillo,35.20,-101.83,5|Lubbock,33.58,-101.86,5|Springfield,37.21,-93.29,5|Little Rock,34.75,-92.29,5|Fort Smith,35.39,-94.40,6|Fayetteville,36.08,-94.17,6|Joplin,37.08,-94.51,6|Lawton,34.60,-98.39,6|Wichita Falls,33.91,-98.49,6|Abilene,32.45,-99.73,6|Dodge City,37.75,-100.02,6|Enid,36.40,-97.88,6|Shreveport,32.53,-93.75,6|Texarkana,33.43,-94.05,6|Tyler,32.35,-95.30,6.5|Liberal,37.04,-100.92,6.5|Woodward,36.43,-99.39,6.5|McAlester,34.93,-95.77,6.5|Ardmore,34.17,-97.14,6.5|Ponca City,36.71,-97.09,7|Stillwater,36.12,-97.06,7|Muskogee,35.75,-95.37,7|Bartlesville,36.75,-95.98,7|Norman,35.22,-97.44,8|Moore,35.34,-97.49,9|Edmond,35.65,-97.48,8|Shawnee,35.33,-96.93,7.5|El Reno,35.53,-97.95,8|Chickasha,35.05,-97.94,7.5|Ada,34.77,-96.68,7|Durant,33.99,-96.37,7.5|Altus,34.64,-99.33,7|Elk City,35.41,-99.40,7|Clinton,35.52,-98.97,7.5|Weatherford,35.53,-98.71,8|Alva,36.81,-98.67,7.5|Guymon,36.68,-101.48,6.5|Hugo,34.01,-95.51,7.5|Idabel,33.90,-94.83,7|Miami,36.87,-94.88,7.5|Hutchinson,38.06,-97.93,6.5|Pratt,37.64,-98.74,7|Garden City,37.97,-100.87,6.5|Great Bend,38.36,-98.76,7|Winfield,37.24,-96.99,7.5|Coffeyville,37.04,-95.62,7.5|Pittsburg,37.41,-94.70,7.5|Branson,36.64,-93.22,7|West Plains,36.73,-91.85,6.5|Rolla,37.95,-91.77,6.5|Poplar Bluff,36.76,-90.39,6.5|Harrison,36.23,-93.11,7|Mountain Home,36.34,-92.38,7.5|Russellville,35.28,-93.13,7|Hot Springs,34.50,-93.06,7|Mena,34.59,-94.24,7|El Dorado,33.21,-92.67,7|Sherman,33.64,-96.61,7|Denton,33.21,-97.13,8|Paris,33.66,-95.56,7|Greenville,33.14,-96.11,7.5|Gainesville,33.63,-97.13,7.5|Childress,34.43,-100.20,7|Vernon,34.15,-99.27,7.5|Pampa,35.54,-100.96,7|Borger,35.67,-101.40,7.5|Dalhart,36.06,-102.51,7|Perryton,36.40,-100.80,7|Plainview,34.18,-101.71,7|Snyder,32.72,-100.92,7|Big Spring,32.25,-101.48,7|Mineral Wells,32.81,-98.11,7.5|Longview,32.50,-94.74,7|Kansas City,39.10,-94.58,5|St. Louis,38.63,-90.20,5|Chicago,41.88,-87.63,5|Minneapolis,44.98,-93.27,5|Denver,39.74,-104.99,5|Omaha,41.26,-95.94,5|Des Moines,41.59,-93.62,5.5|Houston,29.76,-95.37,5|San Antonio,29.42,-98.49,5|Austin,30.27,-97.74,5.5|El Paso,31.76,-106.49,5|Albuquerque,35.08,-106.65,5|Phoenix,33.45,-112.07,5|Tucson,32.22,-110.97,6|Las Vegas,36.17,-115.14,5|Los Angeles,34.05,-118.24,5|San Diego,32.72,-117.16,6|San Francisco,37.77,-122.42,5|Sacramento,38.58,-121.49,6|Fresno,36.74,-119.79,6|Portland,45.52,-122.68,5|Seattle,47.61,-122.33,5|Spokane,47.66,-117.43,6|Boise,43.62,-116.20,5|Salt Lake City,40.76,-111.89,5|Reno,39.53,-119.81,6|Billings,45.78,-108.50,5|Great Falls,47.50,-111.30,6|Missoula,46.87,-113.99,6.5|Cheyenne,41.14,-104.82,6|Casper,42.87,-106.31,6|Rapid City,44.08,-103.23,6|Sioux Falls,43.55,-96.73,6|Fargo,46.88,-96.79,6|Bismarck,46.81,-100.78,5|Duluth,46.79,-92.10,6|Milwaukee,43.04,-87.91,6|Madison,43.07,-89.40,6.5|Green Bay,44.51,-88.02,6.5|Detroit,42.33,-83.05,5|Grand Rapids,42.96,-85.67,6|Indianapolis,39.77,-86.16,5|Cincinnati,39.10,-84.51,6|Columbus,39.96,-83.00,6|Cleveland,41.50,-81.69,6|Louisville,38.25,-85.76,6|Lexington,38.04,-84.50,6.5|Nashville,36.16,-86.78,5|Memphis,35.15,-90.05,5|Knoxville,35.96,-83.92,6|Chattanooga,35.05,-85.31,6.5|Birmingham,33.52,-86.80,5.5|Huntsville,34.73,-86.59,6.5|Montgomery,32.37,-86.30,6|Mobile,30.69,-88.04,6|Jackson,32.30,-90.18,5.5|Tupelo,34.26,-88.70,6.5|New Orleans,29.95,-90.07,5|Baton Rouge,30.45,-91.19,6.5|Lafayette,30.22,-92.02,7|Monroe,32.51,-92.12,6.5|Alexandria,31.31,-92.45,7|Atlanta,33.75,-84.39,5|Savannah,32.08,-81.09,6|Macon,32.84,-83.63,6.5|Charlotte,35.23,-80.84,5.5|Raleigh,35.78,-78.64,6|Wilmington,34.23,-77.94,6.5|Columbia,34.00,-81.03,6|Charleston,32.78,-79.93,6|Jacksonville,30.33,-81.66,5.5|Tallahassee,30.44,-84.28,6|Pensacola,30.42,-87.22,6.5|Orlando,28.54,-81.38,6|Tampa,27.95,-82.46,5.5|Miami,25.76,-80.19,5|Richmond,37.54,-77.44,6|Norfolk,36.85,-76.29,6|Roanoke,37.27,-79.94,6.5|Charleston,38.35,-81.63,6|Washington,38.91,-77.04,5|Baltimore,39.29,-76.61,7|Pittsburgh,40.44,-80.00,5.5|Philadelphia,39.95,-75.17,6|New York,40.71,-74.01,5|Albany,42.65,-73.76,6|Buffalo,42.89,-78.88,6|Syracuse,43.05,-76.15,6.5|Boston,42.36,-71.06,5|Hartford,41.76,-72.67,6.5|Portland,43.66,-70.26,6|Burlington,44.48,-73.21,6|Bangor,44.80,-68.77,6.5|Topeka,39.05,-95.68,6.5|Columbia,38.95,-92.33,6.5|Salina,38.84,-97.61,6.5|Lincoln,40.81,-96.68,6.5|North Platte,41.12,-100.77,6|Grand Island,40.93,-98.34,6.5|Goodland,39.35,-101.71,6.5|Pueblo,38.25,-104.61,6.5|Grand Junction,39.06,-108.55,6|Midland,32.00,-102.08,6|San Angelo,31.46,-100.44,6.5|Waco,31.55,-97.15,6.5|Corpus Christi,27.80,-97.40,6|Laredo,27.51,-99.51,6.5|Brownsville,25.90,-97.50,6|Roswell,33.39,-104.52,6|Peoria,40.69,-89.59,6.5|Springfield,39.78,-89.65,6.5|Davenport,41.52,-90.58,6.5|Cedar Rapids,41.98,-91.67,6.5|Sioux City,42.50,-96.40,6.5|Evansville,37.97,-87.56,6.5|Paducah,37.08,-88.60,6.5|Anchorage,61.22,-149.90,4|Fairbanks,64.84,-147.72,4|Juneau,58.30,-134.42,5|Honolulu,21.31,-157.86,5|Hilo,19.71,-155.08,6|San Juan,18.47,-66.11,5'.split('|').map(c => { const [n, a, o, z] = c.split(','); return { n, x: mx(+o), y: my(+a), z: +z }; });
+function drawCities(c) {
+  c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineJoin = 'round'; c.lineWidth = 3; c.strokeStyle = 'rgba(0,0,0,.8)'; c.fillStyle = '#e3e7eb';
+  for (const o of CITIES) {
+    if (V.z < (o.z <= 5 ? 4.2 : o.z)) continue; const [x, y] = px(o.x, o.y); if (x < -60 || y < -20 || x > V.w + 60 || y > V.h + 20) continue;
+    c.font = `500 ${o.z <= 5 ? 14 : 12}px system-ui`; c.strokeText(o.n, x, y); c.fillText(o.n, x, y);
+  }
+}
+function drawSites(c) {
+  c.font = '600 11px system-ui'; c.textAlign = 'center'; c.textBaseline = 'middle';
+  for (const s in SITES) {
+    const [x, y] = px(mx(SITES[s][2]), my(SITES[s][1])); if (x < -30 || y < -20 || x > V.w + 30 || y > V.h + 20) continue;
+    const on = s === S.site && !far();
+    if (V.z < 5.8 && !on) { c.fillStyle = rank.indexOf(s) < S.pre && !far() ? '#8fd3a8' : '#c3ccd6'; c.strokeStyle = '#000'; c.lineWidth = 1; c.beginPath(); c.arc(x, y, 3.2, 0, 7); c.fill(); c.stroke(); continue; }
+    const fs = frames(s), n = fs.filter(v => v.done).length;
+    c.fillStyle = on ? '#ffd166' : 'rgba(17,20,24,.88)'; c.strokeStyle = on ? '#ffd166' : '#6b7785'; c.lineWidth = 1;
+    c.beginPath(); c.roundRect(x - 21, y - 9, 42, 18, 3); c.fill(); c.stroke();
+    c.fillStyle = on ? '#1a1500' : listed[s].empty ? '#77818c' : '#eef1f4'; c.fillText(s, x, y);
+    if (n) { c.fillStyle = on ? '#fff' : '#8fd3a8'; c.fillRect(x - 21, y + 10, 42 * n / FRAMES, 2.5); }
+  }
+}
+
+/* ===== NWS alerts ===== */
+let alerts = [];
+const ACOL = [[/Tornado Warning/, '#ff2020', 9], [/Severe Thunderstorm Warning/, '#ffd400', 8], [/Flash Flood Warning/, '#20e060', 7], [/Snow Squall Warning/, '#d070ff', 7], [/Special Marine|Special Weather/, '#e8b98a', 5], [/Flood/, '#3fa860', 3], [/Tornado Watch/, '#ff6060', 4], [/Severe Thunderstorm Watch/, '#d0a030', 4], [/Red Flag|Fire/, '#ff60a0', 3], [/Winter|Ice|Snow|Blizzard|Freez|Frost|Cold/, '#70a8ff', 3], [/Wind|Dust/, '#c8a060', 2]];
+const look = e => ACOL.find(a => a[0].test(e)) || [0, '#b0b8c0', 1];
+function geoPath(g) {
+  const p = new Path2D(), polys = g.type === 'Polygon' ? [g.coordinates] : g.type === 'MultiPolygon' ? g.coordinates : (g.geometries || []).flatMap(q => q.type === 'Polygon' ? [q.coordinates] : q.type === 'MultiPolygon' ? q.coordinates : []);
+  p.box = [9, 9, -9, -9];
+  for (const poly of polys) for (const ring of poly) { ring.forEach(([lo, la], i) => { const X = mx(lo), Y = my(la); grow(p.box, X, Y); p[i ? 'lineTo' : 'moveTo']((X - OX) * PK, (Y - OY) * PK); }); p.closePath(); }
+  return polys.length ? p : null;
+}
+const zoneMem = new Map();
+async function zone(url) {
+  if (zoneMem.has(url)) return zoneMem.get(url);
+  const job = (async () => {
+    let g = await tx('zones', 'readonly', o => o.get(url)).catch(() => null);
+    if (!g) { g = (await (await get('nws', new URL(url).pathname)).json()).geometry; tx('zones', 'readwrite', o => o.put(g, url)).catch(() => { }); }
+    return g && geoPath(g);
+  })().catch(() => { zoneMem.delete(url); return null; });
+  zoneMem.set(url, job); return job;
+}
+const BOX = Object.fromEntries('AL,-88.5,30.1,-84.9,35|AK,-180,51,-129.9,71.5|AZ,-114.9,31.3,-109,37|AR,-94.7,33,-89.6,36.5|CA,-124.5,32.5,-114.1,42|CO,-109.1,36.9,-102,41|CT,-73.8,40.9,-71.7,42.1|DE,-75.8,38.4,-75,39.9|DC,-77.2,38.7,-76.9,39|FL,-87.7,24.4,-79.9,31|GA,-85.7,30.3,-80.8,35|HI,-160.6,18.8,-154.7,22.3|ID,-117.3,41.9,-111,49|IL,-91.6,36.9,-87.4,42.6|IN,-88.1,37.7,-84.7,41.8|IA,-96.7,40.3,-90.1,43.6|KS,-102.1,36.9,-94.5,40.1|KY,-89.6,36.4,-81.9,39.2|LA,-94.1,28.9,-88.8,33.1|ME,-71.1,43,-66.9,47.5|MD,-79.5,37.9,-75,39.8|MA,-73.6,41.2,-69.9,42.9|MI,-90.5,41.6,-82.1,48.3|MN,-97.3,43.4,-89.4,49.4|MS,-91.7,30.1,-88,35|MO,-95.8,35.9,-89.1,40.7|MT,-116.1,44.3,-104,49|NE,-104.1,39.9,-95.3,43|NV,-120.1,35,-114,42|NH,-72.6,42.7,-70.6,45.4|NJ,-75.6,38.9,-73.9,41.4|NM,-109.1,31.3,-103,37|NY,-79.8,40.4,-71.8,45.1|NC,-84.4,33.8,-75.4,36.6|ND,-104.1,45.9,-96.5,49|OH,-84.9,38.4,-80.5,42|OK,-103.1,33.6,-94.4,37|OR,-124.7,41.9,-116.4,46.3|PA,-80.6,39.7,-74.7,42.3|PR,-67.4,17.8,-65.2,18.6|RI,-71.9,41.1,-71.1,42.1|SC,-83.4,32,-78.5,35.3|SD,-104.1,42.4,-96.4,46|TN,-90.4,34.9,-81.6,36.7|TX,-106.7,25.8,-93.5,36.6|UT,-114.1,36.9,-109,42|VT,-73.5,42.7,-71.4,45.1|VA,-83.7,36.5,-75.2,39.5|WA,-124.8,45.5,-116.9,49|WV,-82.7,37.2,-77.7,40.7|WI,-93,42.4,-86.7,47.1|WY,-111.1,40.9,-104,45'.split('|').map(q => { const [s, ...b] = q.split(','); return [s, b.map(Number)]; }));
+let alertStates = new Set();
+const statesIn = pad => { const v = viewBox(pad); return Object.keys(BOX).filter(s => { const [w, so, e, n] = BOX[s]; return e >= v.w && w <= v.e && n >= v.s && so <= v.n; }); };
+const alertsMoved = () => { if (statesIn(0).some(s => !alertStates.has(s))) loadAlerts(); };
+async function loadAlerts() {
+  if (document.hidden) return;
+  const want = statesIn(2); if (!want.length) return;
+  try {
+    const j = await (await get('nws', '/alerts/active?status=actual&area=' + want.join(','))).json(), old = new Map(alerts.map(a => [a.id, a]));
+    alertStates = new Set(want);
+    alerts = j.features.map(f => {
+      const p = f.properties, [, col, pri] = look(p.event), prev = old.get(p.id);
+      return { id: p.id, event: p.event, head: p.headline, desc: p.description, ends: p.ends || p.expires, exp: p.expires, col, pri, poly: !!f.geometry, paths: f.geometry ? [geoPath(f.geometry)].filter(Boolean) : prev?.paths || [], zones: f.geometry ? [] : p.affectedZones || [], loaded: prev?.loaded };
+    }).sort((a, b) => a.pri - b.pri);
+    setErr('nws'); changed(); if (S.watch) fillZones();
+  } catch (e) { setErr('nws', 'NWS alerts unavailable (' + e.message + ')'); }
+}
+async function fillZones() {
+  const q = alerts.filter(a => !a.poly && !a.loaded).flatMap(a => { a.loaded = true; return a.zones.map(z => [a, z]); });
+  await Promise.all(Array.from({ length: 5 }, async () => { while (q.length) { const [a, z] = q.pop(), p = await zone(z); if (p) { a.paths.push(p); changed(); } } }));
+}
+const shown = () => alerts.filter(a => (a.poly ? S.warn : S.watch) && a.paths.length && new Date(a.exp) > Date.now());
+function drawAlerts(c) {
+  const k = pathView(c);
+  for (const a of shown()) for (const p of a.paths) {
+    if (!inView(p)) continue;
+    if (a.poly) { c.strokeStyle = '#000'; c.lineWidth = 5 / k; c.stroke(p); c.strokeStyle = a.col; c.lineWidth = 2.6 / k; c.stroke(p); }
+    else { c.globalAlpha = .16; c.fillStyle = a.col; c.fill(p); c.globalAlpha = .5; c.strokeStyle = a.col; c.lineWidth = 1 / k; c.stroke(p); c.globalAlpha = 1; }
+  }
+}
+
+/* ===== Synoptic stations ===== */
+let stations = [], thinCache = {};
+const stnCells = new Map(); let stnBusy = false, stnAgain = false, stnWait = 0;
+function cellsIn() { // 8 by 6 degree blocks, nearest the middle first
+  const v = viewBox(), out = []; for (let x = Math.floor(v.w / 8); x <= Math.floor(v.e / 8); x++) for (let y = Math.floor(v.s / 6); y <= Math.floor(v.n / 6); y++) if (x >= -23 && x <= -8 && y >= 2 && y <= 11) out.push([x, y]);
+  const cx = lonOf(V.x) / 8 - .5, cy = latOf(V.y) / 6 - .5; return out.sort((a, b) => Math.hypot(a[0] - cx, a[1] - cy) - Math.hypot(b[0] - cx, b[1] - cy)).slice(0, 9);
+}
+async function loadStations() { // one request at a time: Synoptic plans can limit simultaneous requests
+  if (!S.stn || document.hidden || V.z < 5 || Date.now() < stnWait) return;
+  if (stnBusy) { stnAgain = true; return; } stnBusy = true;
+  try {
+    for (const [x, y] of cellsIn()) {
+      const id = x + '_' + y, had = stnCells.get(id); if (had && Date.now() - had.t < 4.5 * MIN) continue;
+      const r = await fetch('api/stations?c=' + id), j = await r.json().catch(() => ({}));
+      if (r.status === 503) { setErr('syn', 'Stations need the SYNOPTIC_TOKEN secret in Cloudflare.'); stnWait = Date.now() + MIN; break; }
+      if (!r.ok) { setErr('syn', 'Stations: ' + (j.error || 'error ' + r.status)); stnWait = Date.now() + 30000; break; }
+      const val = (o, n) => { const e = o[n + '_value_1'] ?? o[n + '_value_1d']; return e && Number.isFinite(+e.value) && e.value !== null ? +e.value : null; };
+      stnCells.set(id, { t: Date.now(), list: (j.STATION || []).map(s => {
+        const o = s.OBSERVATIONS || {}, w = o.wind_speed_value_1 || o.air_temp_value_1;
+        return { id: s.STID, name: s.NAME, net: +s.MNET_ID, x: mx(+s.LONGITUDE), y: my(+s.LATITUDE), T: val(o, 'air_temp'), D: val(o, 'dew_point_temperature'), ws: val(o, 'wind_speed'), wd: val(o, 'wind_direction'), g: val(o, 'wind_gust'), p: val(o, 'sea_level_pressure'), alt: val(o, 'altimeter'), at: w?.date_time };
+      }).filter(s => s.T !== null || s.ws !== null) });
+      for (const [k, c] of stnCells) if (Date.now() - c.t > 15 * MIN) stnCells.delete(k);
+      // Airports first, then whichever sites report the most.
+      const q_ = s => (s.net === 1 ? 10 : 0) + (s.T !== null) * 2 + (s.D !== null) * 2 + (s.ws !== null) * 2 + (s.p !== null);
+      stations = [...new Map([...stnCells.values()].flatMap(c => c.list).map(s => [s.id, s])).values()].sort((a, b) => q_(b) - q_(a) || (a.id < b.id ? -1 : 1)); thinCache = {}; setErr('syn'); changed();
+    }
+  } catch (e) { setErr('syn', 'Stations unavailable (' + e.message + ')'); }
+  stnBusy = false; if (stnAgain) { stnAgain = false; settle(); }
+}
+function thin() { // chosen once per zoom step, so plots do not flicker while panning
+  const z = Math.round(V.z * 2) / 2; if (thinCache[z]) return thinCache[z];
+  const s = 256 * 2 ** z, W = 74, H = 56, cells = new Map(), out = [];
+  for (const o of stations) {
+    const X = o.x * s, Y = o.y * s, i = Math.floor(X / W), j = Math.floor(Y / H); let ok = true;
+    for (let a = -1; a < 2 && ok; a++) for (let b = -1; b < 2 && ok; b++) for (const q of cells.get((i + a) + ',' + (j + b)) || []) if (Math.abs(q[0] - X) < W && Math.abs(q[1] - Y) < H) { ok = false; break; }
+    if (!ok) continue; const k = i + ',' + j; cells.has(k) ? cells.get(k).push([X, Y]) : cells.set(k, [[X, Y]]); out.push(o);
+  }
+  return thinCache[z] = out;
+}
+function barb(c, x, y, kt, dir) {
+  c.beginPath();
+  if (kt < 2.5 || dir === null) { c.arc(x, y, 5, 0, 7); c.stroke(); return; }
+  const a = dir * R, ux = Math.sin(a), uy = -Math.cos(a), vx = -uy, vy = ux, L = 26; let k = Math.round(kt / 5) * 5, p = L;
+  c.moveTo(x + ux * 3, y + uy * 3); c.lineTo(x + ux * L, y + uy * L);
+  const flag = [];
+  while (k >= 50) { flag.push(p); p -= 6; k -= 50; }
+  while (k >= 10) { c.moveTo(x + ux * p, y + uy * p); c.lineTo(x + ux * (p + 3) + vx * 10, y + uy * (p + 3) + vy * 10); p -= 4; k -= 10; }
+  if (k >= 5) { if (p === L) p -= 4; c.moveTo(x + ux * p, y + uy * p); c.lineTo(x + ux * (p + 1.5) + vx * 5, y + uy * (p + 1.5) + vy * 5); }
+  c.stroke();
+  for (const f of flag) { c.beginPath(); c.moveTo(x + ux * f, y + uy * f); c.lineTo(x + ux * f + vx * 10, y + uy * f + vy * 10); c.lineTo(x + ux * (f - 5), y + uy * (f - 5)); c.fill(); }
+}
+function drawStations(c) {
+  c.textBaseline = 'middle'; c.lineJoin = 'round';
+  const txt = (t, x, y, col, al, f = '600 12px system-ui') => { c.font = f; c.textAlign = al; c.strokeStyle = 'rgba(0,0,0,.85)'; c.lineWidth = 3; c.strokeText(t, x, y); c.fillStyle = col; c.fillText(t, x, y); };
+  for (const o of thin()) {
+    const [x, y] = px(o.x, o.y); if (x < -40 || y < -40 || x > V.w + 40 || y > V.h + 40) continue;
+    if (o.ws !== null) { c.strokeStyle = 'rgba(0,0,0,.8)'; c.lineWidth = 3.6; c.fillStyle = '#000'; barb(c, x, y, o.ws, o.wd); c.strokeStyle = c.fillStyle = '#fff'; c.lineWidth = 1.4; barb(c, x, y, o.ws, o.wd); }
+    c.beginPath(); c.arc(x, y, 2.2, 0, 7); c.fillStyle = '#fff'; c.fill();
+    if (o.T !== null) txt(Math.round(o.T), x - 7, y - 9, '#ff8a80', 'right');
+    if (o.D !== null) txt(Math.round(o.D), x - 7, y + 9, '#7ee08f', 'right');
+    if (o.p !== null) txt(pad(Math.round(o.p * 10) % 1000, 3), x + 7, y - 9, '#cfe0f2', 'left', '500 11px system-ui');
+    if (o.g !== null && o.g >= 15) txt('G' + Math.round(o.g), x + 7, y + 9, '#ffd166', 'left', '600 11px system-ui');
+    if (V.z >= 9) txt(o.id, x, y + 21, '#aab4bf', 'center', '500 10px system-ui');
+  }
+}
+
+/* ===== Panels ===== */
+const clock = (t, z) => new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit', second: '2-digit', hour12: !z, timeZone: z ? 'UTC' : undefined, timeZoneName: z ? undefined : 'short' }).format(t);
+function buildPanels() {
+  const order = ['KDP', 'DSTA', 'DAA', 'H20', 'DVIL', 'ZDR', 'REF', 'VEL', 'SW', 'CC'];
+  for (const p of order) {
+    const b = document.createElement('button'); b.dataset.p = p; b.title = PRODUCTS[p].name; b.innerHTML = `<small>${PRODUCTS[p].key}</small><b>${PRODUCTS[p].short}</b>`; if (p === 'CC') b.className = 'wide'; b.onclick = () => setProd(p);
+    $('pad').append(b);
+  }
+}
+let legendFor = '';
+function panels() {
+  const c = S.cur, P = PRODUCTS[S.prod], fl = flat(S.prod);
+  $('site').textContent = S.site; $('city').textContent = SITES[S.site][0];
+  $('prod').textContent = P.name + (c && !fl ? ` · ${c.s.elev.toFixed(1)}°` : '');
+  const w = $('when');
+  if (S.stale) w.textContent = listed[S.site].empty ? 'No scans from this radar in the last 80 minutes' : c ? `Loading; still showing ${c.s.site}` : 'Loading…';
+  else { const age = Math.round((Date.now() - c.s.t) / MIN); w.innerHTML = `<b>${clock(c.s.t)}</b> · ${clock(c.s.t, 1)}Z<br>${age} min ago${c.s.vcp ? ' · VCP ' + c.s.vcp : ''}${c.s.iso ? ` · −20 °C at ${(c.s.iso.h * 3.28084 / 1000).toFixed(1)} kft` : ''}${(S.prod === 'VEL' && c.s.nyq) ? (c.s.unfolded && S.unfold ? ' · unfolded' : ` · folds at ±${Math.round(c.s.nyq * KT)} kt`) : ''}`; }
+  $('lock').classList.toggle('on', S.lock); $('lock').firstChild.textContent = S.lock ? `Locked on ${S.site}` : 'Following map center';
+  document.querySelectorAll('#pad button').forEach(b => b.classList.toggle('on', b.dataset.p === S.prod));
+  if (far()) {
+    $('site').textContent = 'National view'; $('city').textContent = 'Zoom in or click a radar to load it'; $('prod').textContent = 'Precipitation type'; w.textContent = 'NOAA MRMS, latest available';
+    if (legendFor !== 'PT') { legendFor = 'PT'; legendTypes(); } status(); return;
+  }
+  if (legendFor !== S.prod) { legendFor = S.prod; legend(P); }
+  status();
+}
+function status() {
+  const n = running.size, mb = bytes / 1e6;
+  $('stat').innerHTML = `${n ? n + ' downloading · ' : ''}${mb < 10 ? mb.toFixed(1) : Math.round(mb)} MB received · ${have.size} sweeps stored · Map: <a href="https://www.usgs.gov/programs/national-geospatial-program/national-map">USGS</a> · Data: NOAA/NWS, NSF Unidata, Synoptic`;
+}
+function legend(P) {
+  const c = $('legend').firstChild.getContext('2d'), [lo, hi] = P.range, W = 560; c.clearRect(0, 0, W, 76);
+  for (let x = 0; x < W; x++) { c.fillStyle = `rgb(${colorAt(P, lo + (hi - lo) * x / W).map(Math.round)})`; c.fillRect(x, 0, 1, 34); }
+  c.fillStyle = '#eef1f4'; c.font = '22px system-ui'; c.textBaseline = 'top';
+  P.ticks.forEach((t, i) => { const x = (t - lo) / (hi - lo) * W; c.fillRect(Math.min(W - 2, x), 28, 2, 10); c.textAlign = x < 20 ? 'left' : x > W - 90 ? 'right' : 'center'; c.fillText(t + (i === P.ticks.length - 1 ? ' ' + P.unit : ''), Math.min(W, x), 44); });
+}
+function legendTypes() {
+  const c = $('legend').firstChild.getContext('2d'), n = PTYPE.length, w = 560 / n; c.clearRect(0, 0, 560, 76); c.font = '17px system-ui'; c.textAlign = 'center'; c.textBaseline = 'top';
+  PTYPE.forEach(([name, col], i) => { c.fillStyle = `rgb(${col.map(v => Math.min(255, Math.round(v * (LIFTS ? 1.6 : 1))))})`; c.fillRect(i * w + 2, 0, w - 4, 34); c.fillStyle = '#eef1f4'; c.fillText(name, (i + .5) * w, 44); });
+}
+function readout() {
+  const e = $('read'); if (!S.mouse) { e.style.display = 'none'; return; } e.style.display = '';
+  if (far()) { e.style.display = 'none'; return; }
+  const [x, y] = unpx(...S.mouse), q = sample(latOf(y), lonOf(x)), P = PRODUCTS[S.prod];
+  if (!q) { e.style.display = 'none'; return; }
+  const v = Number.isFinite(q.v) ? `${q.raw & (S.cur.s.topped || 0) ? 'Above ' : ''}${q.v.toFixed(P.dec ?? (P.rain ? 2 : 1))} ${P.unit}` : q.raw === 1 && (S.prod === 'VEL' || S.prod === 'SW') ? 'Range folded' : 'No echo';
+  if (S.prod === 'H20') { const i = S.cur.s.iso, a = q.az * R; e.innerHTML = `<b>${q.raw === 1 ? 'Not sampled' : v}</b><div>${q.raw === 1 ? 'No beam reaches −20 °C this close;<br>use a neighboring radar' : `${(q.d / 1609.34).toFixed(0)} mi at ${Math.round(q.az)}° from ${S.cur.s.site}<br>−20 °C at ${((i.h + (i.gx * Math.sin(a) + i.gy * Math.cos(a)) * q.d) * 3.28084 / 1000).toFixed(1)} kft MSL`}</div>`; return; }
+  e.innerHTML = `<b>${v}</b><div>${(q.d / 1609.34).toFixed(0)} mi at ${Math.round(q.az)}° from ${S.cur.s.site}${flat(S.prod) ? '' : `<br>Beam ${(q.hgt * 3.28084 / 1000).toFixed(1)} kft above radar`}</div>`;
+}
+
+/* ===== Input ===== */
+function setProd(p) { S.prod = p; pump(); changed(); }
+function setLock(v) { S.lock = v; if (!v) moved(); changed(); }
+let playT = 0;
+function play(on) {
+  S.playing = on; clearTimeout(playT); $('play').textContent = on ? 'Space stops the loop' : 'Space starts a loop'; $('tPlay').textContent = on ? 'Stop' : 'Loop';
+  if (on) (function step() { const n = Math.max(1, timeline().length); S.age = S.age <= 0 ? n - 1 : S.age - 1; changed(); playT = setTimeout(step, S.age ? 280 : 1100); })();
+  else { S.age = 0; changed(); }
+}
+const step = d => { if (S.playing) play(false); S.age = Math.max(0, Math.min(Math.max(0, timeline().length - 1), S.age + d)); changed(); };
+const tilt = d => { S.tilt = Math.max(0, Math.min(TILTS - 1, S.tilt + d)); changed(); };
+const flip = (k, id) => { S[k] = !S[k]; $(id).checked = S[k]; toggled(k); };
+function toggled(k) { store.set(k, S[k] ? '1' : '0'); if (k === 'stn' && S.stn ) loadStations(); if (k === 'cwa') loadCwa(); if (k === 'mos') moved(); if (k === 'watch' && S.watch) fillZones(); if (k === 'unfold') for (const t of [...tex.keys()]) if (t.includes('|VEL|')) dropTex(t); changed(); }
+addEventListener('keydown', e => {
+  if (e.ctrlKey || e.metaKey || e.altKey || /^(text|password)$/.test(e.target.type) || e.target.tagName === 'SELECT') return;
+  const m = e.code.match(/^(?:Numpad|Digit)(\d)$/), p = m && Object.keys(PRODUCTS).find(k => PRODUCTS[k].key === +m[1]);
+  const act = p ? () => setProd(p) : { ArrowLeft: () => step(1), ArrowRight: () => step(-1), ArrowUp: () => tilt(1), ArrowDown: () => tilt(-1), NumpadAdd: () => tilt(1), NumpadSubtract: () => tilt(-1), Space: () => play(!S.playing), NumpadEnter: () => play(!S.playing), KeyL: () => setLock(!S.lock), NumpadDecimal: () => setLock(!S.lock), KeyO: () => flip('stn', 'oStn'), KeyW: () => flip('warn', 'oWarn'), KeyA: () => flip('watch', 'oWatch'), KeyC: () => flip('cnty', 'oCnty'), KeyM: () => flip('mos', 'oMos'), KeyB: () => flip('cwa', 'oCwa'), KeyU: () => flip('unfold', 'oUnf'), Escape: closePop }[e.code];
+  if (act) { e.preventDefault(); if (document.activeElement?.tagName === 'BUTTON') document.activeElement.blur(); act(); }
+});
+const O = $('ov'), fingers = new Map(); let drag = null;
+const zoomAt = (cx, cy, dz) => { const [x, y] = unpx(cx, cy); V.z = Math.max(MINZ, Math.min(14, V.z + dz)); const [a, b] = unpx(cx, cy); V.x += x - a; V.y += y - b; };
+const grip = () => { const f = [...fingers.values()], n = f.length; return { x: f.reduce((a, p) => a + p[0], 0) / n, y: f.reduce((a, p) => a + p[1], 0) / n, d: n > 1 ? Math.hypot(f[0][0] - f[1][0], f[0][1] - f[1][1]) : 0 }; };
+O.addEventListener('pointerdown', e => { if (e.button) return; fingers.set(e.pointerId, [e.clientX, e.clientY]); drag = { ...grip(), moved: drag ? 99 : 0 }; O.setPointerCapture(e.pointerId); O.classList.add('drag'); });
+O.addEventListener('pointermove', e => {
+  S.mouse = [e.clientX, e.clientY];
+  if (!drag || !fingers.has(e.pointerId)) { readout(); return; }
+  fingers.set(e.pointerId, [e.clientX, e.clientY]);
+  const g = grip(), dx = g.x - drag.x, dy = g.y - drag.y;
+  V.x -= dx / scale(); V.y -= dy / scale(); if (g.d && drag.d) zoomAt(g.x, g.y, Math.log2(g.d / drag.d));
+  drag = { ...g, moved: drag.moved + Math.abs(dx) + Math.abs(dy) }; if (drag.moved > 4) closePop(); moved();
+});
+function lift(e, tap) { if (!fingers.delete(e.pointerId)) return; const d = drag; if (fingers.size) { drag = { ...grip(), moved: 99 }; return; } drag = null; O.classList.remove('drag'); if (tap && d.moved < 5) { S.mouse = [e.clientX, e.clientY]; click(e.clientX, e.clientY); readout(); } }
+O.addEventListener('pointerup', e => lift(e, true)); O.addEventListener('pointercancel', e => lift(e, false));
+O.addEventListener('pointerleave', e => { if (e.pointerType === 'touch') return; S.mouse = null; readout(); });
+O.addEventListener('wheel', e => { e.preventDefault(); zoomAt(e.clientX, e.clientY, -Math.max(-60, Math.min(60, e.deltaY * (e.deltaMode ? 30 : 1))) / 240); moved(); }, { passive: false });
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+/* Recent reports for one station: raw METARs, then a row for every observation */
+const WX = /^(?:\+|-|VC)?(?:MI|PR|BC|DR|BL|SH|TS|FZ)?(?:DZ|RA|SN|SG|IC|PL|GR|GS|UP|BR|FG|FU|VA|DU|SA|HZ|PY|PO|SQ|FC|SS|DS){0,3}$/, wxOf = raw => String(raw || '').split(/\sRMK\b/)[0].split(/\s+/).slice(2).filter(g => g.length > 1 && WX.test(g)).join(' ');
+let histFor = '';
+async function history(st) {
+  histFor = st.id; const box = document.createElement('div'); box.className = 'hist'; box.innerHTML = '<div class="dim">Loading recent reports…</div>'; $('pop').append(box); fitPop();
+  let j; try { const r = await fetch('api/history?id=' + encodeURIComponent(st.id)); j = await r.json(); if (!r.ok) throw new Error(j.error || 'error ' + r.status); } catch (e) { if (histFor === st.id) box.innerHTML = `<div class="dim">Recent reports unavailable: ${esc(e.message)}</div>`; return; }
+  if (histFor !== st.id || !box.isConnected) return;
+  const o = j.obs || {}, col = n => o[n + '_set_1'] || o[n + '_set_1d'] || [], T = o.date_time || [], c = Object.fromEntries(['metar', 'weather_condition', 'weather_cond_code', 'visibility', 'air_temp', 'dew_point_temperature', 'wind_speed', 'wind_direction', 'wind_gust'].map(n => [n, col(n)]));
+  const metars = (j.metars?.length ? j.metars : c.metar.filter(Boolean).reverse()).slice(0, 12), n = v => Number.isFinite(v) ? Math.round(v) : '';
+  const hm = t => new Date(t).toISOString().slice(11, 16), airport = metars.length > 0 || c.visibility.some(v => v !== null);
+  const rows = T.map((t, i) => { const m = c.metar[i], wx = m ? wxOf(m) : ''; return `<tr${wx || c.weather_condition[i] ? ' class="wx"' : ''}><td>${hm(t)}Z</td>${airport ? `<td><b>${esc(wx || c.weather_condition[i] || (c.weather_cond_code[i] ?? ''))}</b></td><td>${c.visibility[i] == null ? '' : c.visibility[i] < 0 ? '&lt;' + -c.visibility[i] : +(+c.visibility[i]).toFixed(2)}</td>` : ''}<td>${n(c.air_temp[i])}/${n(c.dew_point_temperature[i])}</td><td>${c.wind_speed[i] == null ? '' : `${c.wind_speed[i] < 1 ? 'calm' : pad(n(c.wind_direction[i]), 3) + '° ' + n(c.wind_speed[i])}${c.wind_gust[i] ? ' G' + n(c.wind_gust[i]) : ''}`}</td></tr>`; }).reverse().slice(0, 40);
+  const mark = m => esc(m).split(/(\s+)/).map((g, i) => i > 3 && g.length > 1 && WX.test(g) ? `<b>${g}</b>` : g).join('').replace(/ RMK.*/, '<span class="dim">$&</span>');
+  box.innerHTML = (metars.length ? `<h4>METARs, last 3 hours</h4>${metars.map(m => `<div class="raw">${mark(m)}</div>`).join('')}` : '') + (rows.length ? `<h4>All observations, last 2 hours</h4><table><tr><th>Time</th>${airport ? '<th>Weather</th><th>Vis mi</th>' : ''}<th>T/Td °F</th><th>Wind kt</th></tr>${rows.join('')}</table>` : '') + (j.note ? `<div class="dim">${esc(j.note)}</div>` : '') || '<div class="dim">No recent reports from this station.</div>';
+  fitPop();
+}
+const fitPop = () => { const p = $('pop'); p.style.left = Math.max(8, Math.min(p.offsetLeft, V.w - p.offsetWidth - 12)) + 'px'; p.style.top = Math.max(8, Math.min(p.offsetTop, V.h - p.offsetHeight - 12)) + 'px'; };
+function closePop() { $('pop').style.display = 'none'; }
+function pop(x, y, html) { const p = $('pop'); p.innerHTML = '<button aria-label="Close">×</button>' + html; p.firstChild.onclick = closePop; p.style.display = 'block'; p.style.left = Math.max(8, Math.min(x + 12, V.w - p.offsetWidth - 12)) + 'px'; p.style.top = Math.max(8, Math.min(y + 12, V.h - p.offsetHeight - 12)) + 'px'; }
+function click(x, y) {
+  for (const s in SITES) { const [a, b] = px(mx(SITES[s][2]), my(SITES[s][1])); if (Math.abs(a - x) < 22 && Math.abs(b - y) < 11) { if (far()) { V.x = mx(SITES[s][2]); V.y = my(SITES[s][1]); V.z = 7.5; S.lock = false; } else S.lock = true; setSite(s); moved(); return; } }
+  if (S.stn) { const o = thin().map(o => [o, Math.hypot(...px(o.x, o.y).map((v, i) => v - [x, y][i]))]).sort((a, b) => a[1] - b[1])[0]; if (o && o[1] < 14) { const s = o[0], f = (v, u) => v === null ? 'not reported' : Math.round(v) + u; pop(x, y, `<h3>${esc(s.name)} (${esc(s.id)})</h3><div class="dim">${s.at ? clock(new Date(s.at)) : ''}</div><p>Temperature ${f(s.T, ' °F')}\nDew point ${f(s.D, ' °F')}\nWind ${s.ws === null ? 'not reported' : Math.round(s.ws) + ' kt' + (s.wd !== null ? ' from ' + Math.round(s.wd) + '°' : '')}${s.g !== null ? `, gust ${Math.round(s.g)} kt` : ''}\nSea-level pressure ${s.p === null ? 'not reported' : s.p.toFixed(1) + ' mb'}</p>`); history(s); return; } }
+  pathView(ov); const hit = shown().filter(a => a.paths.some(p => ov.isPointInPath(p, x * V.d, y * V.d))).reverse(); ov.setTransform(V.d, 0, 0, V.d, 0, 0);
+  hit.length ? pop(x, y, hit.map(a => `<h3 style="color:${a.col}">${esc(a.event)}</h3><div class="dim">Until ${clock(new Date(a.ends))}</div><p>${esc(a.desc)}</p>`).join('')) : closePop();
+}
+$('lock').onclick = () => setLock(!S.lock); $('play').onclick = $('tPlay').onclick = () => play(!S.playing);
+$('tDown').onclick = () => tilt(-1); $('tUp').onclick = () => tilt(1); $('tBack').onclick = () => step(1); $('tFwd').onclick = () => step(-1);
+for (const [id, k] of [['oStn', 'stn'], ['oWarn', 'warn'], ['oWatch', 'watch'], ['oCnty', 'cnty'], ['oCwa', 'cwa'], ['oMos', 'mos'], ['oUnf', 'unfold']]) { $(id).checked = S[k]; $(id).onchange = e => { S[k] = e.target.checked; toggled(k); e.target.blur(); }; }
+for (const [id, k] of [['oPre', 'pre'], ['oMem', 'mem'], ['oOp', 'op']]) { $(id).value = S[k]; $(id).oninput = e => { S[k] = +e.target.value; store.set(k, S[k]); refreshLists(); changed(); }; }
+function size() { V.w = innerWidth; V.h = innerHeight; V.d = Math.min(2, devicePixelRatio || 1); for (const i of ['base', 'gl', 'ov']) { $(i).width = Math.round(V.w * V.d); $(i).height = Math.round(V.h * V.d); } changed(); }
+addEventListener('resize', size); document.addEventListener('visibilitychange', () => { if (!document.hidden) { refreshLists(); loadAlerts(); loadStations(); } });
+
+buildPanels(); size(); moved();
+restore().then(() => { ready = true; refreshLists(); setInterval(refreshLists, 5000); });
+loadAlerts(); setInterval(loadAlerts, 45000); loadStations(); setInterval(loadStations, MIN); setInterval(prune, 5 * MIN);
+setInterval(changed, 20000);
+window.SPR = { far, wxOf, offices, isoFor, setSite, get rank() { return rank; }, get stations() { return stations; }, get alertStates() { return alertStates; }, S, V, vols, have, mem, running, sample, frames, moved, live, get memBytes() { return memBytes; } };
